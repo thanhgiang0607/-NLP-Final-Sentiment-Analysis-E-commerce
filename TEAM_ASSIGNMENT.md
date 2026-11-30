@@ -168,7 +168,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
 
 #### A – Giang: Làm sạch dữ liệu (lớp 1) + EDA
 
-- [ ] **`src/preprocessing/cleaner.py`** (§6 lớp 1). Văn bản ra ở bước này là văn bản **cố định**: đem đi gán nhãn rồi thì không sửa nữa.
+- [x] **`src/preprocessing/cleaner.py`** (§6 lớp 1). Văn bản ra ở bước này là văn bản **cố định**: đem đi gán nhãn rồi thì không sửa nữa.
   ```bash
   python3 src/preprocessing/cleaner.py --input data/raw/tiki_reviews.csv --out data/processed/clean.csv
   ```
@@ -181,11 +181,13 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - Lọc 10–80 từ.
   - Cột đầu ra: `review_id, product_id, product_name, category, rating, content, n_words`. In thống kê: bao nhiêu câu bị bỏ ở mỗi bước.
 - [ ] **Đưa `clean.csv` lên Drive `raw/`** và báo nhóm. **Hạn: hết ngày 2**, vì Dũng cần file này để chọn câu pilot.
-- [ ] **`notebooks/02_eda.ipynb`** (§4, trên dữ liệu thô và dữ liệu sạch):
+- [x] **`notebooks/02_eda.ipynb`** (§4, trên dữ liệu thô và dữ liệu sạch):
   - phân bố rating, độ dài, % review trống, theo ngành hàng, theo thời gian;
   - trùng lặp, spam, tần suất emoji;
-  - đếm **từ ngắn không dấu hay gặp** → gửi Hằng làm teencode v1;
-  - **top danh từ / tính từ** theo ngành (POS bằng `underthesea`), đánh dấu từ nào **chưa có trong `lexicon.json`** → gửi Dũng.
+  - top bigram theo nhóm rating (biểu đồ cột, **thay cho word cloud**: tiếng Việt tách theo âm tiết nên word cloud chỉ ra các mảnh `hàng`, `giao`, `sản`, `phẩm` vô nghĩa, và không đọc được số);
+  - đếm **từ ngắn không dấu hay gặp** → `reports/eda/short_words.csv` → gửi Hằng làm teencode v1;
+  - **top danh từ / tính từ** theo ngành (POS bằng `underthesea`), đánh dấu từ nào **chưa có trong `lexicon.json`** → `reports/eda/lexicon_candidates.csv` → gửi Dũng.
+  - Hai file trên là **danh sách gợi ý do máy đếm**, còn lẫn từ không phù hợp: người nhận đọc và chọn từng từ, **không chép nguyên file** vào từ điển. Cách dùng: xem mục của Dũng (lexicon v2) và Hằng (teencode v1).
 - [ ] **Gán pilot 100 câu** (ngày 4–5), export `w2_A_pilot.json` lên Drive `exports/w2/`.
 
 **Xong khi:** `clean.csv` trên Drive trước ngày 3; `cleaner.py` + `02_eda.ipynb` đã merge; Dũng và Hằng đã nhận danh sách từ.
@@ -219,8 +221,24 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
 - [ ] **`labeling/lexicon.json` v2** (ngày 1–2):
   - `lâu` đứng riêng đang bị bôi là chê ("Cầm lâu", "Đeo lâu") → đổi thành cụm `giao lâu`, `hơi lâu`, `lâu quá`...
   - thêm `không có` vào `negation` ("không có mùi hôi" đang ra chê);
-  - bổ sung từ trong danh sách top danh từ / tính từ của Giang;
+  - bổ sung từ trong **`reports/eda/lexicon_candidates.csv`** (của Giang, xem bên dưới);
+  - thêm `"\n"` vào `BREAK` trong `preannotate.py`: `clean.csv` giữ xuống dòng, nhiều review tách ý bằng xuống dòng ("Giao hàng nhanh\nĐóng gói cẩn thận");
   - mỗi lần sửa chạy lại `preannotate.py --n 200` và ghi số "% câu không có gợi ý".
+
+  **`lexicon_candidates.csv` dùng làm gì:** lexicon thiếu từ thì `preannotate.py` không bôi được gợi ý (vd *"Máy chạy **ổn định**, rất **dễ** dùng"* hiện không được bôi gì) → người gán phải tự bôi từ đầu, chậm. File này liệt kê danh từ (`pos = N`, ứng viên khía cạnh) và tính từ (`pos = A`, ứng viên ý kiến) hay gặp nhất trong 25 nghìn câu sạch, để chọn từ thêm vào lexicon theo dữ liệu thật thay vì tự nghĩ.
+
+  | Cột | Ý nghĩa |
+  |---|---|
+  | `category` | `_tat_ca` = top 100 trên toàn bộ dữ liệu; tên ngành = top 30 riêng ngành đó (vd `laptop` có `bàn phím`, `màn hình`) |
+  | `pos` | `N` danh từ, `A` tính từ (gắn bằng `underthesea`, có thể nhầm) |
+  | `tu`, `so_lan` | từ (đã chữ thường, cùng kiểu bỏ dấu với lexicon) và số lần xuất hiện |
+  | `co_trong_lexicon` | `True` = đã có, bỏ qua; **chỉ xem các dòng `False`** |
+
+  Cách dùng: mở bằng Excel / pandas, lọc `co_trong_lexicon = False`, đọc từ trên xuống (từ hay gặp trước):
+  - danh từ là **đối tượng được nhận xét** (`tốc độ`, `hình ảnh`, `âm thanh`, `bàn phím`) → `aspect`;
+  - tính từ **có khen / chê** → `op_pos` (`dễ`, `gọn`, `yên tâm`, `ổn định`) hoặc `op_neg` (`méo`, `khó`);
+  - **bỏ qua:** từ mô tả khách quan (màu `đen`, `trắng`; `to`, `dài` khi không rõ khen hay chê), từ chung chung (`nước`, `nhà`, `tiền`), từ bị gắn nhầm từ loại;
+  - từ khen hay chê tuỳ ngữ cảnh (`nặng`, `to`, `nhỏ`) → đừng thêm đứng riêng, thêm dạng cụm (`hơi nặng`, `nhỏ quá`) như cách đã làm với `lâu`.
 - [ ] **`labeling/split_data.py`** (ngày 3, cần `clean.csv` của Giang):
   ```bash
   python3 labeling/split_data.py --input data/processed/clean.csv --pilot 100 --test 600 --val 400 --out data/splits
@@ -259,8 +277,23 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - Ngày 3: thử trên `data/processed/preannotated_20.json` (gợi ý của Dũng), chưa cần chờ pilot.
   - Ngày 6: chạy lại trên 4 file export pilot.
   - In số câu khớp 100%, liệt kê câu lệch.
-- [ ] **`src/preprocessing/teencode_dict.json` v1** (PR `data/hang-teencode-v1`), dùng danh sách từ ngắn của Giang hoặc ô phụ lục trong notebook 00:
-  - thêm `vs` → với, `tui` → tôi, `rat` → rất...;
+- [ ] **`src/preprocessing/teencode_dict.json` v1** (PR `data/hang-teencode-v1`), dùng **`reports/eda/short_words.csv`** của Giang (hoặc ô phụ lục trong notebook 00):
+  - thêm `vs` → với, `rat` → rất, `bt` → bình thường...;
+
+  **`short_words.csv` dùng làm gì:** `teencode_dict.json` dùng **cho mô hình** CRF / BiLSTM (tuần 6): trước khi tính đặc trưng, `normalize_word()` đổi `ko` → `không`, `dc` → `được`, để mô hình hiểu `ko tốt` và `không tốt` là một. Văn bản gán nhãn **không** bị sửa. File này liệt kê từ ngắn (≤ 4 chữ, không dấu) hay gặp trong dữ liệu sạch mà **có vẻ** là teencode, để chọn từ thêm vào từ điển.
+
+  | Cột | Ý nghĩa |
+  |---|---|
+  | `tu`, `so_lan` | từ (chữ thường) và số lần xuất hiện, chỉ giữ từ ≥ 10 lần |
+  | `khong_phai_am_tiet` | `True` = không ghép được thành âm tiết tiếng Việt → nhiều khả năng là viết tắt (`vs`, `bt`, `nc`, `sx`) hoặc tiếng Anh |
+  | `bo_dau_cua` | từ có dấu phổ biến hơn ≥ 3 lần mà bỏ dấu thì ra từ này (`rat` → `rất`, `chat` → `chất`) → có thể là gõ thiếu dấu |
+  | `da_co_trong_teencode` | `True` = đã có, bỏ qua; **chỉ xem các dòng `False`** |
+  | `vd` | 1 đoạn câu ví dụ (≤ 60 ký tự) để đoán nghĩa |
+
+  Cách dùng: lọc `da_co_trong_teencode = False`, đọc từ trên xuống, xem cột `vd`:
+  - **thêm:** viết tắt rõ nghĩa (`bt` → `bình thường`, `nc` → `nước`, `sx` → `sản xuất`, `hsd` → `hạn sử dụng`) và từ thiếu dấu **chỉ có một nghĩa** (`rat` → `rất`, `cung` → `cũng`);
+  - **không thêm:** từ có nghĩa riêng (`con`, `may`, `nay`, `hai`, `ban`: `con` có thể đúng là "con", đổi thành "còn" sẽ sai); từ tiếng Anh / thương hiệu (`size`, `wifi`, `usb`, `tiki`) giữ nguyên;
+  - cột `bo_dau_cua` chỉ là **đoán**: `anh` → `ảnh`, `tui` → `túi` là sai trong đa số câu, phải xem `vd`.
   - bỏ 12 khoá không xuất hiện lần nào (`k0`, `dzậy`, `jz`, `ghang`, `vchuyen`, `authentic`, `dthoai`, `cluong`, `oge`, `thôy`, `lmj`, `camon`);
   - cân nhắc bỏ `hông` ("bên hông").
 - [ ] **Chạy lại notebook 00** trên Kaggle (*Run All*) để output khớp code đã sửa, rồi commit.

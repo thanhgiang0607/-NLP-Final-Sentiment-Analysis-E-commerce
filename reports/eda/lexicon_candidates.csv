@@ -1,0 +1,1641 @@
+category,pos,tu,so_lan,co_trong_lexicon
+_tat_ca,A,nhanh,6399,True
+_tat_ca,A,tốt,5739,True
+_tat_ca,A,đẹp,3954,True
+_tat_ca,A,cẩn thận,2292,True
+_tat_ca,A,đúng,2050,True
+_tat_ca,A,hài lòng,1483,True
+_tat_ca,A,ổn,1454,True
+_tat_ca,A,chắc chắn,1222,True
+_tat_ca,A,dễ,1190,False
+_tat_ca,A,rẻ,1141,True
+_tat_ca,A,nhỏ,994,False
+_tat_ca,A,lâu,890,True
+_tat_ca,A,ngon,591,True
+_tat_ca,A,gọn,520,False
+_tat_ca,A,ok,489,True
+_tat_ca,A,êm,488,True
+_tat_ca,A,to,486,False
+_tat_ca,A,cao,475,False
+_tat_ca,A,thoải mái,462,True
+_tat_ca,A,nhẹ,449,True
+_tat_ca,A,nóng,416,True
+_tat_ca,A,bền,396,True
+_tat_ca,A,tuyệt vời,396,True
+_tat_ca,A,rõ,377,True
+_tat_ca,A,hợp lý,376,True
+_tat_ca,A,chắc,372,True
+_tat_ca,A,kỹ,369,True
+_tat_ca,A,nhanh chóng,362,True
+_tat_ca,A,thơm,357,True
+_tat_ca,A,xa,341,False
+_tat_ca,A,sạch,340,True
+_tat_ca,A,mát,339,True
+_tat_ca,A,mềm,333,True
+_tat_ca,A,khó,329,False
+_tat_ca,A,đen,313,False
+_tat_ca,A,tạm,312,True
+_tat_ca,A,gần,309,False
+_tat_ca,A,chậm,306,True
+_tat_ca,A,yên tâm,304,False
+_tat_ca,A,đầy đủ,300,True
+_tat_ca,A,dài,292,False
+_tat_ca,A,ổn định,285,False
+_tat_ca,A,mạnh,282,False
+_tat_ca,A,mỏng,277,True
+_tat_ca,A,lớn,269,False
+_tat_ca,A,cũ,265,True
+_tat_ca,A,bình thường,247,True
+_tat_ca,A,nặng,243,False
+_tat_ca,A,xịn,243,True
+_tat_ca,A,dễ dàng,239,False
+_tat_ca,A,tiện,236,False
+_tat_ca,A,tệ,233,True
+_tat_ca,A,tiện lợi,221,True
+_tat_ca,A,kém,216,True
+_tat_ca,A,dày,215,False
+_tat_ca,A,ưng,213,True
+_tat_ca,A,sớm,212,False
+_tat_ca,A,trắng,211,False
+_tat_ca,A,xanh,206,False
+_tat_ca,A,rộng,205,True
+_tat_ca,A,chuẩn,200,True
+_tat_ca,A,dễ thương,199,True
+_tat_ca,A,lạnh,192,False
+_tat_ca,A,khô,191,False
+_tat_ca,A,cứng,186,False
+_tat_ca,A,ấm,176,False
+_tat_ca,A,dễ chịu,167,False
+_tat_ca,A,hư,148,True
+_tat_ca,A,khó chịu,142,True
+_tat_ca,A,đơn giản,139,False
+_tat_ca,A,nguyên vẹn,136,True
+_tat_ca,A,ưng ý,136,True
+_tat_ca,A,rách,133,True
+_tat_ca,A,xinh,132,True
+_tat_ca,A,rõ ràng,130,False
+_tat_ca,A,thật sự,127,True
+_tat_ca,A,đầu tiên,124,False
+_tat_ca,A,lâu dài,120,False
+_tat_ca,A,sai,120,True
+_tat_ca,A,ngắn,118,False
+_tat_ca,A,cực,117,True
+_tat_ca,A,kĩ,110,True
+_tat_ca,A,hỏng,108,True
+_tat_ca,A,yếu,106,True
+_tat_ca,A,an toàn,104,False
+_tat_ca,A,hay,104,False
+_tat_ca,A,đặc biệt,104,False
+_tat_ca,A,méo,103,False
+_tat_ca,A,bẩn,102,True
+_tat_ca,A,nhiệt tình,101,True
+_tat_ca,A,phải,101,False
+_tat_ca,A,may,100,False
+_tat_ca,A,tương đối,95,True
+_tat_ca,A,lịch sự,94,True
+_tat_ca,A,đầy,94,False
+_tat_ca,A,khoảng,93,False
+_tat_ca,A,chuyên nghiệp,92,False
+_tat_ca,A,liên tục,91,False
+_tat_ca,A,nhẹ nhàng,90,False
+_tat_ca,A,thấp,90,False
+_tat_ca,N,hàng,11601,True
+_tat_ca,N,sản phẩm,5471,True
+_tat_ca,N,chất lượng,3602,True
+_tat_ca,N,giá,2767,True
+_tat_ca,N,màu,1572,True
+_tat_ca,N,máy,1548,True
+_tat_ca,N,ko,1510,True
+_tat_ca,N,shop,1497,True
+_tat_ca,N,tiki,1348,True
+_tat_ca,N,đóng gói,1307,True
+_tat_ca,N,sách,1244,True
+_tat_ca,N,nước,1211,False
+_tat_ca,N,sữa,1148,True
+_tat_ca,N,hộp,1089,True
+_tat_ca,N,hãng,1064,False
+_tat_ca,N,thời gian,929,False
+_tat_ca,N,nhà,887,False
+_tat_ca,N,tiền,858,False
+_tat_ca,N,tay,729,False
+_tat_ca,N,vải,703,True
+_tat_ca,N,ok,689,True
+_tat_ca,N,hình,655,False
+_tat_ca,N,mùi,626,True
+_tat_ca,N,sp,571,True
+_tat_ca,N,dây,530,True
+_tat_ca,N,size,528,True
+_tat_ca,N,nắp,505,True
+_tat_ca,N,bình,500,False
+_tat_ca,N,áo,499,True
+_tat_ca,N,da,477,True
+_tat_ca,N,chuột,469,True
+_tat_ca,N,giấy,452,True
+_tat_ca,N,độ,436,False
+_tat_ca,N,thùng,432,False
+_tat_ca,N,đường,422,False
+_tat_ca,N,sáng,412,False
+_tat_ca,N,bé,411,False
+_tat_ca,N,quà,396,False
+_tat_ca,N,túi,393,True
+_tat_ca,N,nhân viên,371,True
+_tat_ca,N,nhiệt,367,False
+_tat_ca,N,nhựa,367,False
+_tat_ca,N,tiếng,364,False
+_tat_ca,N,chất liệu,359,True
+_tat_ca,N,chất,345,True
+_tat_ca,N,nhiệt tình,343,True
+_tat_ca,N,tốc độ,337,False
+_tat_ca,N,đồ,337,False
+_tat_ca,N,quần,333,True
+_tat_ca,N,hình ảnh,328,False
+_tat_ca,N,mặt,309,False
+_tat_ca,N,mẫu mã,307,True
+_tat_ca,N,mẫu,301,True
+_tat_ca,N,cảm giác,297,False
+_tat_ca,N,sóng,295,False
+_tat_ca,N,vấn đề,290,False
+_tat_ca,N,lỗi,284,True
+_tat_ca,N,nội dung,281,True
+_tat_ca,N,hơi,279,True
+_tat_ca,N,cách,276,False
+_tat_ca,N,giá cả,274,True
+_tat_ca,N,wifi,270,True
+_tat_ca,N,bàn phím,269,True
+_tat_ca,N,dịch vụ,265,True
+_tat_ca,N,điểm,265,False
+_tat_ca,N,trong,258,False
+_tat_ca,N,nút,256,True
+_tat_ca,N,lớp,254,False
+_tat_ca,N,số,249,False
+_tat_ca,N,chỗ,247,False
+_tat_ca,N,nồi,243,True
+_tat_ca,N,tai,242,False
+_tat_ca,N,dầu,241,False
+_tat_ca,N,chân,240,False
+_tat_ca,N,khách hàng,239,True
+_tat_ca,N,chai,230,False
+_tat_ca,N,hẹn,227,False
+_tat_ca,N,kết nối,226,True
+_tat_ca,N,ảnh,225,False
+_tat_ca,N,giày,224,True
+_tat_ca,N,kính,223,False
+_tat_ca,N,chiều,219,False
+_tat_ca,N,kiểu,219,False
+_tat_ca,N,sale,217,False
+_tat_ca,N,dc,216,False
+_tat_ca,N,điện,216,False
+_tat_ca,N,bộ,215,False
+_tat_ca,N,mạng,214,False
+_tat_ca,N,date,210,True
+_tat_ca,N,nét,208,True
+_tat_ca,N,pin,208,True
+_tat_ca,N,bếp,204,False
+_tat_ca,N,hạn,202,False
+_tat_ca,N,thiết bị,195,False
+_tat_ca,N,âm thanh,191,True
+_tat_ca,N,uy tín,189,False
+_tat_ca,N,màu sắc,187,True
+_tat_ca,N,điện thoại,182,True
+_tat_ca,N,vỏ,181,False
+_tat_ca,N,dịch,177,False
+appliance,A,nhanh,741,True
+appliance,A,tốt,456,True
+appliance,A,đẹp,414,True
+appliance,A,cẩn thận,225,True
+appliance,A,dễ,175,False
+appliance,A,đúng,162,True
+appliance,A,ổn,162,True
+appliance,A,chắc chắn,139,True
+appliance,A,hài lòng,132,True
+appliance,A,êm,129,True
+appliance,A,nhỏ,125,False
+appliance,A,nóng,113,True
+appliance,A,lâu,92,True
+appliance,A,mạnh,91,False
+appliance,A,bền,84,True
+appliance,A,gọn,82,False
+appliance,A,ấm,76,False
+appliance,A,rẻ,68,True
+appliance,A,khó,66,False
+appliance,A,to,62,False
+appliance,A,ok,57,True
+appliance,A,nhẹ,52,True
+appliance,A,lớn,51,False
+appliance,A,ngon,48,True
+appliance,A,đầy đủ,44,True
+appliance,A,ồn,43,True
+appliance,A,kỹ,41,True
+appliance,A,yên tâm,40,False
+appliance,A,chắc,39,True
+appliance,A,hợp lý,38,True
+appliance,N,hàng,1150,True
+appliance,N,máy,647,True
+appliance,N,sản phẩm,527,True
+appliance,N,chất lượng,294,True
+appliance,N,nước,294,False
+appliance,N,nồi,232,True
+appliance,N,giá,225,True
+appliance,N,bếp,190,False
+appliance,N,ko,182,True
+appliance,N,nắp,158,True
+appliance,N,tiki,145,True
+appliance,N,thời gian,143,False
+appliance,N,bình,129,False
+appliance,N,nhựa,127,False
+appliance,N,nhà,117,False
+appliance,N,đóng gói,114,True
+appliance,N,hãng,107,False
+appliance,N,tay,105,False
+appliance,N,điện,96,False
+appliance,N,ok,92,True
+appliance,N,quạt,90,True
+appliance,N,shop,87,True
+appliance,N,chế độ,78,False
+appliance,N,nút,77,True
+appliance,N,mùi,75,True
+appliance,N,màu,74,True
+appliance,N,mẫu mã,74,True
+appliance,N,hộp,68,True
+appliance,N,tiếng,67,False
+appliance,N,tiền,67,False
+bags_luggage,A,đẹp,142,True
+bags_luggage,A,nhanh,66,True
+bags_luggage,A,tốt,51,True
+bags_luggage,A,chắc chắn,46,True
+bags_luggage,A,đúng,30,True
+bags_luggage,A,hài lòng,23,True
+bags_luggage,A,ổn,23,True
+bags_luggage,A,cẩn thận,20,True
+bags_luggage,A,nhỏ,20,False
+bags_luggage,A,rẻ,20,True
+bags_luggage,A,chắc,14,True
+bags_luggage,A,to,13,False
+bags_luggage,A,xinh,13,True
+bags_luggage,A,dễ,12,False
+bags_luggage,A,rộng,12,True
+bags_luggage,A,nhẹ,11,True
+bags_luggage,A,dày,10,False
+bags_luggage,A,gọn,10,False
+bags_luggage,A,mỏng,10,True
+bags_luggage,A,tệ,10,True
+bags_luggage,A,bền,9,True
+bags_luggage,A,tuyệt vời,9,True
+bags_luggage,A,xịn,8,True
+bags_luggage,A,hợp lý,7,True
+bags_luggage,A,mềm,7,True
+bags_luggage,A,cao,6,False
+bags_luggage,A,dễ thương,6,True
+bags_luggage,A,kỹ,6,True
+bags_luggage,A,may,6,False
+bags_luggage,A,ok,6,True
+bags_luggage,N,hàng,125,True
+bags_luggage,N,sản phẩm,72,True
+bags_luggage,N,chất lượng,55,True
+bags_luggage,N,giá,52,True
+bags_luggage,N,màu,52,True
+bags_luggage,N,túi,52,True
+bags_luggage,N,đường,42,False
+bags_luggage,N,balo,28,True
+bags_luggage,N,shop,26,True
+bags_luggage,N,hình,24,False
+bags_luggage,N,đồ,24,False
+bags_luggage,N,da,23,True
+bags_luggage,N,ngăn,23,True
+bags_luggage,N,tiền,21,False
+bags_luggage,N,vải,21,True
+bags_luggage,N,dây,19,True
+bags_luggage,N,chất liệu,18,True
+bags_luggage,N,vali,17,True
+bags_luggage,N,lô,13,False
+bags_luggage,N,chất,11,True
+bags_luggage,N,khóa,11,True
+bags_luggage,N,ko,11,True
+bags_luggage,N,sp,11,True
+bags_luggage,N,đóng gói,11,True
+bags_luggage,N,hơi,10,True
+bags_luggage,N,laptop,10,True
+bags_luggage,N,kiểu dáng,9,True
+bags_luggage,N,mẫu,9,True
+bags_luggage,N,dày dặn,8,False
+bags_luggage,N,inch,8,False
+bags_men,A,đẹp,178,True
+bags_men,A,tốt,53,True
+bags_men,A,nhanh,49,True
+bags_men,A,chắc chắn,38,True
+bags_men,A,cẩn thận,38,True
+bags_men,A,đúng,28,True
+bags_men,A,hài lòng,26,True
+bags_men,A,nhỏ,16,False
+bags_men,A,ổn,16,True
+bags_men,A,bền,13,True
+bags_men,A,to,13,False
+bags_men,A,mềm,12,True
+bags_men,A,đen,12,False
+bags_men,A,ok,11,True
+bags_men,A,hợp lý,10,True
+bags_men,A,lâu,9,True
+bags_men,A,ưng,9,True
+bags_men,A,dày,8,False
+bags_men,A,cứng,7,False
+bags_men,A,nâu,7,False
+bags_men,A,dài,6,False
+bags_men,A,sang trọng,6,True
+bags_men,A,tạm,6,True
+bags_men,A,chắc,5,True
+bags_men,A,gọn,5,False
+bags_men,A,rẻ,5,True
+bags_men,A,rộng,5,True
+bags_men,A,thoải mái,5,True
+bags_men,A,cũ,4,True
+bags_men,A,dễ thương,4,True
+bags_men,N,hàng,123,True
+bags_men,N,sản phẩm,71,True
+bags_men,N,chất lượng,67,True
+bags_men,N,shop,57,True
+bags_men,N,ví,51,True
+bags_men,N,da,43,True
+bags_men,N,giá,35,True
+bags_men,N,màu,35,True
+bags_men,N,túi,35,True
+bags_men,N,tiền,30,False
+bags_men,N,đường,27,False
+bags_men,N,đóng gói,23,True
+bags_men,N,thẻ,21,False
+bags_men,N,hộp,18,True
+bags_men,N,hình,17,False
+bags_men,N,ngăn,17,True
+bags_men,N,chất liệu,15,True
+bags_men,N,ok,13,True
+bags_men,N,ko,12,True
+bags_men,N,sp,11,True
+bags_men,N,chất,10,True
+bags_men,N,thời gian,10,False
+bags_men,N,kiểu dáng,9,True
+bags_men,N,vải,9,True
+bags_men,N,da mềm,8,False
+bags_men,N,giá cả,8,True
+bags_men,N,hơi,8,True
+bags_men,N,khóa,8,True
+bags_men,N,độ,8,False
+bags_men,N,hình ảnh,7,False
+bags_women,A,đẹp,233,True
+bags_women,A,nhanh,87,True
+bags_women,A,tốt,63,True
+bags_women,A,chắc chắn,54,True
+bags_women,A,nhỏ,49,False
+bags_women,A,cẩn thận,45,True
+bags_women,A,đúng,39,True
+bags_women,A,đen,34,False
+bags_women,A,hài lòng,27,True
+bags_women,A,rẻ,23,True
+bags_women,A,gọn,21,False
+bags_women,A,mềm,19,True
+bags_women,A,to,19,False
+bags_women,A,ổn,17,True
+bags_women,A,xinh,14,True
+bags_women,A,bền,13,True
+bags_women,A,hợp lý,13,True
+bags_women,A,ưng ý,13,True
+bags_women,A,tuyệt vời,12,True
+bags_women,A,dễ,11,False
+bags_women,A,tiện,11,False
+bags_women,A,cứng,10,False
+bags_women,A,ok,10,True
+bags_women,A,rộng,10,True
+bags_women,A,xịn,10,True
+bags_women,A,ưng,10,True
+bags_women,A,cao,9,False
+bags_women,A,dài,9,False
+bags_women,A,dày,9,False
+bags_women,A,lâu,9,True
+bags_women,N,hàng,176,True
+bags_women,N,túi,103,True
+bags_women,N,giá,88,True
+bags_women,N,màu,85,True
+bags_women,N,shop,80,True
+bags_women,N,ví,80,True
+bags_women,N,sản phẩm,79,True
+bags_women,N,chất lượng,68,True
+bags_women,N,da,59,True
+bags_women,N,ngăn,51,True
+bags_women,N,tiền,47,False
+bags_women,N,thẻ,41,False
+bags_women,N,đường,39,False
+bags_women,N,hình,28,False
+bags_women,N,chất liệu,27,True
+bags_women,N,khóa,27,True
+bags_women,N,đồ,26,False
+bags_women,N,hộp,25,True
+bags_women,N,chất,24,True
+bags_women,N,điện thoại,21,True
+bags_women,N,đóng gói,21,True
+bags_women,N,tay,16,False
+bags_women,N,vải,16,True
+bags_women,N,da mềm,15,False
+bags_women,N,dây,15,True
+bags_women,N,ko,15,True
+bags_women,N,mùi,12,True
+bags_women,N,mẫu,12,True
+bags_women,N,giấy tờ,10,False
+bags_women,N,kiểu dáng,10,True
+beauty,A,nhanh,474,True
+beauty,A,tốt,399,True
+beauty,A,cẩn thận,157,True
+beauty,A,đúng,127,True
+beauty,A,khô,107,False
+beauty,A,lâu,94,True
+beauty,A,ổn,92,True
+beauty,A,sạch,91,True
+beauty,A,đẹp,90,True
+beauty,A,hài lòng,82,True
+beauty,A,rẻ,76,True
+beauty,A,nhẹ,64,True
+beauty,A,thơm,57,True
+beauty,A,ok,51,True
+beauty,A,dễ,46,False
+beauty,A,dễ chịu,40,False
+beauty,A,chắc chắn,37,True
+beauty,A,mạnh,37,False
+beauty,A,nhanh chóng,36,True
+beauty,A,nhỏ,34,False
+beauty,A,mỏng,33,True
+beauty,A,tự nhiên,33,False
+beauty,A,yên tâm,33,False
+beauty,A,chắc,26,True
+beauty,A,kỹ,25,True
+beauty,A,cao,24,False
+beauty,A,khó,23,False
+beauty,A,tuyệt vời,22,True
+beauty,A,nhạy cảm,21,False
+beauty,A,to,21,False
+beauty,N,hàng,892,True
+beauty,N,sản phẩm,514,True
+beauty,N,da,230,True
+beauty,N,chất lượng,200,True
+beauty,N,mùi,151,True
+beauty,N,giá,144,True
+beauty,N,ko,125,True
+beauty,N,màu,123,True
+beauty,N,chai,113,False
+beauty,N,đóng gói,107,True
+beauty,N,tiki,105,True
+beauty,N,nước,100,False
+beauty,N,dầu,98,False
+beauty,N,hãng,92,False
+beauty,N,hộp,86,True
+beauty,N,máy,85,True
+beauty,N,mặt,80,False
+beauty,N,quà,79,False
+beauty,N,hiệu quả,72,True
+beauty,N,gàu,71,False
+beauty,N,shop,70,True
+beauty,N,mụn,69,False
+beauty,N,sp,68,True
+beauty,N,thời gian,64,False
+beauty,N,sữa,58,True
+beauty,N,ok,55,True
+beauty,N,cảm giác,51,False
+beauty,N,tên,46,False
+beauty,N,kem,42,True
+beauty,N,dầu gội,40,False
+books,A,nhanh,420,True
+books,A,đẹp,349,True
+books,A,cẩn thận,205,True
+books,A,tốt,193,True
+books,A,hay,82,False
+books,A,dễ,81,False
+books,A,hài lòng,78,True
+books,A,đúng,78,True
+books,A,ổn,52,True
+books,A,rẻ,47,True
+books,A,lâu,43,True
+books,A,tuyệt vời,39,True
+books,A,khó,36,False
+books,A,rõ,34,True
+books,A,chắc chắn,33,True
+books,A,cũ,32,True
+books,A,kỹ,30,True
+books,A,nguyên vẹn,27,True
+books,A,rách,26,True
+books,A,nhanh chóng,25,True
+books,A,dày,24,False
+books,A,xịn,23,True
+books,A,đầy đủ,23,True
+books,A,cứng,22,False
+books,A,chắc,21,True
+books,A,kĩ,21,True
+books,A,rõ ràng,21,False
+books,A,nhẹ,20,True
+books,A,sai,20,True
+books,A,bẩn,19,True
+books,N,sách,1197,True
+books,N,hàng,539,True
+books,N,nội dung,270,True
+books,N,chất lượng,165,True
+books,N,giấy,139,True
+books,N,đóng gói,135,True
+books,N,bìa,106,True
+books,N,tiki,98,True
+books,N,giá,95,True
+books,N,sản phẩm,88,True
+books,N,truyện,87,False
+books,N,ko,73,True
+books,N,góc,65,False
+books,N,hộp,64,True
+books,N,trang,56,True
+books,N,bộ,54,False
+books,N,tiền,51,False
+books,N,màu,41,True
+books,N,cách,40,False
+books,N,lỗi,38,True
+books,N,sốc,37,False
+books,N,tác giả,37,True
+books,N,shop,33,True
+books,N,bản,32,False
+books,N,chỗ,31,False
+books,N,tay,29,False
+books,N,thời gian,29,False
+books,N,điểm,29,False
+books,N,tiếng,28,False
+books,N,trong,28,False
+camera,A,tốt,189,True
+camera,A,nhanh,146,True
+camera,A,dễ,75,False
+camera,A,rõ,70,True
+camera,A,chắc chắn,62,True
+camera,A,đúng,57,True
+camera,A,ổn,54,True
+camera,A,cẩn thận,51,True
+camera,A,nhỏ,49,False
+camera,A,đẹp,49,True
+camera,A,hài lòng,30,True
+camera,A,rẻ,29,True
+camera,A,gọn,24,False
+camera,A,dễ dàng,21,False
+camera,A,hợp lý,15,True
+camera,A,bền,14,True
+camera,A,chắc,14,True
+camera,A,lâu,14,True
+camera,A,ok,14,True
+camera,A,cao,13,False
+camera,A,rộng,13,True
+camera,A,xa,13,False
+camera,A,đầy đủ,13,True
+camera,A,ổn định,13,False
+camera,A,chậm,11,True
+camera,A,kém,11,True
+camera,A,tạm,11,True
+camera,A,xịn,11,True
+camera,A,khó,9,False
+camera,A,to,9,False
+camera,N,hàng,320,True
+camera,N,sản phẩm,196,True
+camera,N,chất lượng,123,True
+camera,N,giá,92,True
+camera,N,hình ảnh,84,False
+camera,N,nét,80,True
+camera,N,shop,55,True
+camera,N,chân,51,False
+camera,N,thẻ,51,False
+camera,N,camera,44,True
+camera,N,máy,44,True
+camera,N,ko,39,True
+camera,N,điện thoại,39,True
+camera,N,đóng gói,33,True
+camera,N,hãng,32,False
+camera,N,nhà,32,False
+camera,N,hình,31,False
+camera,N,tiền,29,False
+camera,N,thời gian,27,False
+camera,N,ok,23,True
+camera,N,tiki,22,True
+camera,N,pin,21,True
+camera,N,âm thanh,20,True
+camera,N,hộp,19,True
+camera,N,sp,19,True
+camera,N,tầm giá,18,False
+camera,N,góc,17,False
+camera,N,máy ảnh,17,False
+camera,N,độ,17,False
+camera,N,ban đêm,16,False
+digital,A,tốt,718,True
+digital,A,nhanh,614,True
+digital,A,ổn,279,True
+digital,A,đẹp,265,True
+digital,A,đúng,219,True
+digital,A,cẩn thận,174,True
+digital,A,nhỏ,159,False
+digital,A,êm,149,True
+digital,A,hài lòng,142,True
+digital,A,chắc chắn,99,True
+digital,A,nhẹ,98,True
+digital,A,lâu,95,True
+digital,A,rẻ,94,True
+digital,A,gọn,90,False
+digital,A,dễ,80,False
+digital,A,to,74,False
+digital,A,ổn định,69,False
+digital,A,ok,68,True
+digital,A,bền,63,True
+digital,A,cao,63,False
+digital,A,tuyệt vời,59,True
+digital,A,ngon,56,True
+digital,A,rõ,55,True
+digital,A,bình thường,54,True
+digital,A,tạm,48,True
+digital,A,dài,42,False
+digital,A,mượt,42,True
+digital,A,xịn,41,True
+digital,A,chậm,40,True
+digital,A,chắc,40,True
+digital,N,hàng,1148,True
+digital,N,sản phẩm,602,True
+digital,N,chuột,465,True
+digital,N,chất lượng,412,True
+digital,N,giá,303,True
+digital,N,bàn phím,269,True
+digital,N,hãng,221,False
+digital,N,tai,207,False
+digital,N,tay,188,False
+digital,N,ko,178,True
+digital,N,dây,177,True
+digital,N,âm thanh,159,True
+digital,N,hộp,124,True
+digital,N,tiki,124,True
+digital,N,thời gian,119,False
+digital,N,kết nối,118,True
+digital,N,tiền,118,False
+digital,N,phím,114,False
+digital,N,tiếng,107,False
+digital,N,đóng gói,104,True
+digital,N,màu,89,True
+digital,N,máy,82,True
+digital,N,độ,77,False
+digital,N,loa,76,True
+digital,N,shop,76,True
+digital,N,nút,73,True
+digital,N,cảm giác,70,False
+digital,N,ok,63,True
+digital,N,máy tính,62,False
+digital,N,thiết bị,60,False
+electronics,A,nhanh,162,True
+electronics,A,tốt,148,True
+electronics,A,đẹp,94,True
+electronics,A,chắc chắn,81,True
+electronics,A,đúng,54,True
+electronics,A,êm,44,True
+electronics,A,ổn,43,True
+electronics,A,hài lòng,40,True
+electronics,A,lạnh,40,False
+electronics,A,nhỏ,30,False
+electronics,A,dễ,26,False
+electronics,A,rẻ,24,True
+electronics,A,đông,24,False
+electronics,A,cẩn thận,23,True
+electronics,A,nhiệt tình,17,True
+electronics,A,nóng,17,True
+electronics,A,ok,17,True
+electronics,A,đầy đủ,17,True
+electronics,A,hợp lý,16,True
+electronics,A,khó,15,False
+electronics,A,gọn,14,False
+electronics,A,to,14,False
+electronics,A,bền,13,True
+electronics,A,ngon,13,True
+electronics,A,lâu,12,True
+electronics,A,chắc,11,True
+electronics,A,dễ thương,11,True
+electronics,A,ồn,11,True
+electronics,A,chuyên nghiệp,10,False
+electronics,A,chậm,9,True
+electronics,N,hàng,295,True
+electronics,N,sản phẩm,137,True
+electronics,N,tủ,93,False
+electronics,N,giá,82,True
+electronics,N,tủ lạnh,78,False
+electronics,N,chất lượng,77,True
+electronics,N,máy,77,True
+electronics,N,nhân viên,55,True
+electronics,N,nhiệt tình,48,True
+electronics,N,nhà,42,False
+electronics,N,ko,40,True
+electronics,N,shop,32,True
+electronics,N,tiếng,31,False
+electronics,N,thời gian,29,False
+electronics,N,điện,29,False
+electronics,N,tiền,27,False
+electronics,N,đá,26,False
+electronics,N,tiki,24,True
+electronics,N,dịch vụ,23,True
+electronics,N,lầu,21,False
+electronics,N,ok,21,True
+electronics,N,phòng,21,False
+electronics,N,máy lạnh,17,False
+electronics,N,hẹn,15,False
+electronics,N,sp,15,True
+electronics,N,hãng,14,False
+electronics,N,mức,14,False
+electronics,N,nhựa,12,False
+electronics,N,nước,12,False
+electronics,N,vấn đề,12,False
+fashion_acc,A,đẹp,94,True
+fashion_acc,A,nhanh,89,True
+fashion_acc,A,tốt,87,True
+fashion_acc,A,hài lòng,47,True
+fashion_acc,A,đúng,33,True
+fashion_acc,A,rẻ,32,True
+fashion_acc,A,chắc chắn,30,True
+fashion_acc,A,mỏng,28,True
+fashion_acc,A,thoải mái,25,True
+fashion_acc,A,ổn,24,True
+fashion_acc,A,cẩn thận,23,True
+fashion_acc,A,dễ,21,False
+fashion_acc,A,dày,18,False
+fashion_acc,A,đen,18,False
+fashion_acc,A,dễ thương,16,True
+fashion_acc,A,dài,15,False
+fashion_acc,A,nhỏ,15,False
+fashion_acc,A,chắc,12,True
+fashion_acc,A,trắng,11,False
+fashion_acc,A,tạm,11,True
+fashion_acc,A,lâu,9,True
+fashion_acc,A,mát,9,True
+fashion_acc,A,to,9,False
+fashion_acc,A,mềm,8,True
+fashion_acc,A,êm,8,True
+fashion_acc,A,cứng,7,False
+fashion_acc,A,hợp lý,7,True
+fashion_acc,A,ngắn,7,False
+fashion_acc,A,ok,7,True
+fashion_acc,A,cao,6,False
+fashion_acc,N,hàng,183,True
+fashion_acc,N,sản phẩm,93,True
+fashion_acc,N,chất lượng,72,True
+fashion_acc,N,giá,67,True
+fashion_acc,N,màu,61,True
+fashion_acc,N,tóc,44,False
+fashion_acc,N,hình,34,False
+fashion_acc,N,shop,33,True
+fashion_acc,N,tiền,29,False
+fashion_acc,N,chân,26,False
+fashion_acc,N,ko,25,True
+fashion_acc,N,vải,25,True
+fashion_acc,N,tay,21,False
+fashion_acc,N,ok,17,True
+fashion_acc,N,vớ,17,False
+fashion_acc,N,tất,12,False
+fashion_acc,N,nhựa,11,False
+fashion_acc,N,sp,11,True
+fashion_acc,N,đóng gói,11,True
+fashion_acc,N,hình ảnh,10,False
+fashion_acc,N,tiki,10,True
+fashion_acc,N,ảnh,10,False
+fashion_acc,N,độ,9,False
+fashion_acc,N,chất liệu,8,True
+fashion_acc,N,dây,8,True
+fashion_acc,N,mùa,8,False
+fashion_acc,N,nhân viên,8,True
+fashion_acc,N,co giãn,7,True
+fashion_acc,N,giày,7,True
+fashion_acc,N,găng tay,7,False
+fashion_men,A,tốt,454,True
+fashion_men,A,đẹp,409,True
+fashion_men,A,nhanh,342,True
+fashion_men,A,đúng,202,True
+fashion_men,A,thoải mái,185,True
+fashion_men,A,mát,161,True
+fashion_men,A,hài lòng,155,True
+fashion_men,A,cẩn thận,106,True
+fashion_men,A,ổn,76,True
+fashion_men,A,nhỏ,72,False
+fashion_men,A,mềm,69,True
+fashion_men,A,rẻ,66,True
+fashion_men,A,chắc chắn,55,True
+fashion_men,A,cao,49,False
+fashion_men,A,ok,47,True
+fashion_men,A,mỏng,42,True
+fashion_men,A,rộng,41,True
+fashion_men,A,tuyệt vời,41,True
+fashion_men,A,chật,39,True
+fashion_men,A,dễ chịu,39,False
+fashion_men,A,nặng,32,False
+fashion_men,A,lớn,30,False
+fashion_men,A,đen,30,False
+fashion_men,A,chuẩn,29,True
+fashion_men,A,xanh,29,False
+fashion_men,A,dày,28,False
+fashion_men,A,tạm,28,True
+fashion_men,A,dễ,27,False
+fashion_men,A,ngắn,26,False
+fashion_men,A,nhẹ,26,True
+fashion_men,N,hàng,667,True
+fashion_men,N,áo,395,True
+fashion_men,N,chất lượng,385,True
+fashion_men,N,vải,319,True
+fashion_men,N,sản phẩm,272,True
+fashion_men,N,shop,261,True
+fashion_men,N,size,256,True
+fashion_men,N,giá,222,True
+fashion_men,N,màu,198,True
+fashion_men,N,quần,177,True
+fashion_men,N,chất,102,True
+fashion_men,N,chất liệu,98,True
+fashion_men,N,tiền,90,False
+fashion_men,N,đường,76,False
+fashion_men,N,đóng gói,75,True
+fashion_men,N,ko,72,True
+fashion_men,N,tiki,65,True
+fashion_men,N,hình,59,False
+fashion_men,N,hộp,50,True
+fashion_men,N,ok,45,True
+fashion_men,N,túi,44,True
+fashion_men,N,hãng,40,False
+fashion_men,N,sp,39,True
+fashion_men,N,thời gian,39,False
+fashion_men,N,đồ,38,False
+fashion_men,N,co giãn,37,True
+fashion_men,N,mẫu,36,True
+fashion_men,N,thể thao,33,False
+fashion_men,N,nhiệt tình,31,True
+fashion_men,N,thun,31,False
+fashion_women,A,đẹp,268,True
+fashion_women,A,tốt,148,True
+fashion_women,A,nhanh,113,True
+fashion_women,A,thoải mái,86,True
+fashion_women,A,mát,83,True
+fashion_women,A,hài lòng,69,True
+fashion_women,A,đúng,68,True
+fashion_women,A,mềm,44,True
+fashion_women,A,cẩn thận,41,True
+fashion_women,A,rộng,38,True
+fashion_women,A,mỏng,37,True
+fashion_women,A,ổn,37,True
+fashion_women,A,rẻ,32,True
+fashion_women,A,trắng,26,False
+fashion_women,A,đen,25,False
+fashion_women,A,chắc chắn,24,True
+fashion_women,A,dễ thương,23,True
+fashion_women,A,may,22,False
+fashion_women,A,nhỏ,22,False
+fashion_women,A,dễ,21,False
+fashion_women,A,cao,20,False
+fashion_women,A,dài,19,False
+fashion_women,A,hợp lý,18,True
+fashion_women,A,dễ chịu,17,False
+fashion_women,A,nhẹ,17,True
+fashion_women,A,chật,16,True
+fashion_women,A,ngắn,16,False
+fashion_women,A,dày,15,False
+fashion_women,A,tạm,15,True
+fashion_women,A,xinh,15,True
+fashion_women,N,vải,240,True
+fashion_women,N,hàng,239,True
+fashion_women,N,màu,183,True
+fashion_women,N,quần,142,True
+fashion_women,N,sản phẩm,130,True
+fashion_women,N,giá,120,True
+fashion_women,N,size,111,True
+fashion_women,N,chất,88,True
+fashion_women,N,shop,86,True
+fashion_women,N,chất lượng,81,True
+fashion_women,N,chất liệu,68,True
+fashion_women,N,đường,64,False
+fashion_women,N,áo,59,True
+fashion_women,N,hình,56,False
+fashion_women,N,ko,49,True
+fashion_women,N,mẫu,34,True
+fashion_women,N,màu sắc,33,True
+fashion_women,N,tiền,32,False
+fashion_women,N,mịn,28,True
+fashion_women,N,kiểu,24,False
+fashion_women,N,tiki,24,True
+fashion_women,N,nhà,22,False
+fashion_women,N,ok,22,True
+fashion_women,N,đóng gói,22,True
+fashion_women,N,đồ,22,False
+fashion_women,N,kiểu dáng,19,True
+fashion_women,N,co giãn,18,True
+fashion_women,N,cotton,14,False
+fashion_women,N,lưng,14,False
+fashion_women,N,sp,14,True
+food,A,ngon,17,True
+food,A,nhanh,17,True
+food,A,đúng,8,True
+food,A,thơm,7,True
+food,A,tốt,7,True
+food,A,cao,5,False
+food,A,đẹp,5,True
+food,A,dài,4,False
+food,A,hài lòng,4,True
+food,A,lâu,4,True
+food,A,nhỏ,4,False
+food,A,cẩn thận,3,True
+food,A,dễ thương,3,True
+food,A,tươi,3,True
+food,A,đỏ,3,False
+food,A,dẻo,2,False
+food,A,kỹ,2,True
+food,A,tiện lợi,2,True
+food,A,tạm,2,True
+food,A,an toàn,1,False
+food,A,bình thường,1,True
+food,A,bất ngờ,1,False
+food,A,chu đáo,1,False
+food,A,chắc chắn,1,True
+food,A,cu,1,False
+food,A,cực,1,True
+food,A,ghê,1,True
+food,A,già,1,False
+food,A,gần,1,False
+food,A,hài,1,False
+food,N,hàng,24,True
+food,N,shop,14,True
+food,N,sản phẩm,12,True
+food,N,giá,10,True
+food,N,gạo,7,False
+food,N,mùi,7,True
+food,N,cá,6,False
+food,N,nếp,6,False
+food,N,bột,5,False
+food,N,hủ,4,False
+food,N,mật ong,4,False
+food,N,thịt,4,False
+food,N,tỏi,4,False
+food,N,đóng gói,4,True
+food,N,chất lượng,3,True
+food,N,ko,3,True
+food,N,màu,3,True
+food,N,rau,3,False
+food,N,tiền,3,False
+food,N,trái,3,False
+food,N,trứng,3,False
+food,N,bao bì,2,True
+food,N,cây,2,False
+food,N,da,2,True
+food,N,dịch,2,False
+food,N,h00,2,False
+food,N,khoai nhật,2,False
+food,N,mật,2,False
+food,N,mẹ,2,False
+food,N,quà,2,False
+grocery,A,nhanh,788,True
+grocery,A,cẩn thận,404,True
+grocery,A,tốt,367,True
+grocery,A,ngon,303,True
+grocery,A,rẻ,207,True
+grocery,A,đúng,144,True
+grocery,A,xa,123,False
+grocery,A,hài lòng,117,True
+grocery,A,lâu,98,True
+grocery,A,thơm,73,True
+grocery,A,chắc chắn,71,True
+grocery,A,dài,59,False
+grocery,A,kỹ,59,True
+grocery,A,dễ,57,False
+grocery,A,nhanh chóng,55,True
+grocery,A,ngọt,50,False
+grocery,A,hợp lý,49,True
+grocery,A,ổn,49,True
+grocery,A,nguyên vẹn,43,True
+grocery,A,yên tâm,38,False
+grocery,A,tuyệt vời,37,True
+grocery,A,đẹp,37,True
+grocery,A,cao,35,False
+grocery,A,chậm,34,True
+grocery,A,đen,32,False
+grocery,A,ướt,29,False
+grocery,A,gần,28,False
+grocery,A,dễ thương,26,True
+grocery,A,ok,22,True
+grocery,A,sớm,22,False
+grocery,N,hàng,1497,True
+grocery,N,sữa,476,True
+grocery,N,sản phẩm,428,True
+grocery,N,giá,324,True
+grocery,N,thùng,287,False
+grocery,N,chất lượng,284,True
+grocery,N,tiki,219,True
+grocery,N,đóng gói,184,True
+grocery,N,dầu,132,False
+grocery,N,date,121,True
+grocery,N,nhà,112,False
+grocery,N,shop,101,True
+grocery,N,đường,90,False
+grocery,N,hạn,78,False
+grocery,N,ko,73,True
+grocery,N,bịch,72,False
+grocery,N,hộp,68,True
+grocery,N,nhiệt tình,64,True
+grocery,N,nhân viên,63,True
+grocery,N,thời gian,56,False
+grocery,N,ok,54,True
+grocery,N,chai,52,False
+grocery,N,mùi,50,True
+grocery,N,dịch,49,False
+grocery,N,vị,49,True
+grocery,N,giá cả,45,True
+grocery,N,sp,45,True
+grocery,N,sale,44,False
+grocery,N,siêu thị,41,False
+grocery,N,mùa,40,False
+home,A,tốt,557,True
+home,A,đẹp,529,True
+home,A,nhanh,463,True
+home,A,chắc chắn,187,True
+home,A,nóng,180,True
+home,A,cẩn thận,177,True
+home,A,đúng,155,True
+home,A,dễ,143,False
+home,A,lâu,131,True
+home,A,nhỏ,125,False
+home,A,lạnh,115,False
+home,A,hài lòng,111,True
+home,A,ổn,96,True
+home,A,to,79,False
+home,A,sạch,72,True
+home,A,nhẹ,65,True
+home,A,chắc,61,True
+home,A,gọn,59,False
+home,A,rẻ,57,True
+home,A,tiện,54,False
+home,A,cao,49,False
+home,A,trắng,49,False
+home,A,xanh,43,False
+home,A,ấm,42,False
+home,A,xinh,41,True
+home,A,lớn,40,False
+home,A,kỹ,38,True
+home,A,kín,36,False
+home,A,êm,36,True
+home,A,khó,35,False
+home,N,hàng,904,True
+home,N,nước,457,False
+home,N,sản phẩm,449,True
+home,N,nhiệt,346,False
+home,N,bình,342,False
+home,N,chất lượng,291,True
+home,N,màu,278,True
+home,N,nắp,246,True
+home,N,tay,176,False
+home,N,ko,161,True
+home,N,giá,157,True
+home,N,nhà,154,False
+home,N,hộp,137,True
+home,N,gối,107,False
+home,N,ly,104,False
+home,N,sáng,103,False
+home,N,đá,103,False
+home,N,cây,100,False
+home,N,thời gian,97,False
+home,N,nhựa,95,False
+home,N,tiki,90,True
+home,N,bình đẹp,83,False
+home,N,lock,79,False
+home,N,đóng gói,75,True
+home,N,shop,70,True
+home,N,bình giữ,65,False
+home,N,hình,62,False
+home,N,nhiệt lâu,61,False
+home,N,độ,61,False
+home,N,mẫu mã,59,True
+home_care,A,nhanh,246,True
+home_care,A,tốt,169,True
+home_care,A,thơm,130,True
+home_care,A,sạch,102,True
+home_care,A,cẩn thận,80,True
+home_care,A,rẻ,56,True
+home_care,A,tiện lợi,51,True
+home_care,A,hài lòng,47,True
+home_care,A,đúng,46,True
+home_care,A,dễ chịu,39,False
+home_care,A,lâu,36,True
+home_care,A,ổn,28,True
+home_care,A,mềm,25,True
+home_care,A,chắc chắn,23,True
+home_care,A,đẹp,21,True
+home_care,A,sạch sẽ,18,False
+home_care,A,tiện,18,False
+home_care,A,bẩn,17,True
+home_care,A,gọn,16,False
+home_care,A,kỹ,16,True
+home_care,A,ưng,16,True
+home_care,A,dài,14,False
+home_care,A,nhanh chóng,14,True
+home_care,A,dễ,13,False
+home_care,A,nhẹ,13,True
+home_care,A,nhẹ nhàng,12,False
+home_care,A,nhỏ,12,False
+home_care,A,tuyệt vời,12,True
+home_care,A,chắc,11,True
+home_care,A,hợp lý,11,True
+home_care,N,hàng,390,True
+home_care,N,mùi,173,True
+home_care,N,sản phẩm,172,True
+home_care,N,nước,139,False
+home_care,N,giá,102,True
+home_care,N,chất lượng,100,True
+home_care,N,giấy,80,True
+home_care,N,quần áo,66,False
+home_care,N,quà,64,False
+home_care,N,tiki,50,True
+home_care,N,đóng gói,49,True
+home_care,N,ko,45,True
+home_care,N,nhà,40,False
+home_care,N,chai,29,False
+home_care,N,hộp,27,True
+home_care,N,giặt,25,False
+home_care,N,ok,24,True
+home_care,N,vải,23,True
+home_care,N,sp,21,True
+home_care,N,thời gian,21,False
+home_care,N,đồ,21,False
+home_care,N,hãng,19,False
+home_care,N,shop,19,True
+home_care,N,màu,17,True
+home_care,N,túi,17,True
+home_care,N,khăn,16,False
+home_care,N,máy,16,True
+home_care,N,siêu thị,16,False
+home_care,N,bột,15,False
+home_care,N,nhân viên,15,True
+laptop,A,tốt,913,True
+laptop,A,nhanh,786,True
+laptop,A,dễ,262,False
+laptop,A,ổn,245,True
+laptop,A,đúng,230,True
+laptop,A,đẹp,230,True
+laptop,A,cẩn thận,215,True
+laptop,A,ổn định,169,False
+laptop,A,hài lòng,163,True
+laptop,A,rẻ,141,True
+laptop,A,gọn,135,False
+laptop,A,nhỏ,116,False
+laptop,A,dễ dàng,106,False
+laptop,A,mạnh,103,False
+laptop,A,chậm,94,True
+laptop,A,lâu,91,True
+laptop,A,đầy đủ,70,True
+laptop,A,gần,69,False
+laptop,A,rõ,64,True
+laptop,A,cao,60,False
+laptop,A,ok,59,True
+laptop,A,yếu,51,True
+laptop,A,bền,50,True
+laptop,A,chắc chắn,50,True
+laptop,A,nóng,50,True
+laptop,A,to,46,False
+laptop,A,nhanh chóng,45,True
+laptop,A,cũ,43,True
+laptop,A,ngon,43,True
+laptop,A,tiện,43,False
+laptop,N,hàng,1235,True
+laptop,N,sản phẩm,887,True
+laptop,N,máy,553,True
+laptop,N,chất lượng,343,True
+laptop,N,giá,298,True
+laptop,N,sóng,283,False
+laptop,N,wifi,256,True
+laptop,N,hãng,249,False
+laptop,N,tốc độ,246,False
+laptop,N,ko,182,True
+laptop,N,tiki,179,True
+laptop,N,mạng,175,False
+laptop,N,thời gian,164,False
+laptop,N,máy in,162,False
+laptop,N,mực,146,False
+laptop,N,đóng gói,130,True
+laptop,N,thiết bị,126,False
+laptop,N,ok,118,True
+laptop,N,shop,101,True
+laptop,N,nhà,97,False
+laptop,N,hộp,94,True
+laptop,N,giấy,93,True
+laptop,N,kết nối,91,True
+laptop,N,dây,90,True
+laptop,N,màu,90,True
+laptop,N,mặt,82,False
+laptop,N,cài đặt,79,False
+laptop,N,pin,79,True
+laptop,N,driver,78,False
+laptop,N,máy tính,73,False
+phone,A,tốt,22,True
+phone,A,nhanh,21,True
+phone,A,đẹp,18,True
+phone,A,đúng,11,True
+phone,A,cẩn thận,9,True
+phone,A,tuyệt vời,5,True
+phone,A,nhanh chóng,4,True
+phone,A,ổn,4,True
+phone,A,chắc chắn,3,True
+phone,A,gọn,3,False
+phone,A,hợp lý,3,True
+phone,A,kỹ,3,True
+phone,A,rõ,3,True
+phone,A,rẻ,3,True
+phone,A,to,3,False
+phone,A,đầy đủ,3,True
+phone,A,bền,2,True
+phone,A,chuẩn,2,True
+phone,A,hài lòng,2,True
+phone,A,nhỏ,2,False
+phone,A,ok,2,True
+phone,A,"8,5 tr",1,False
+phone,A,bất ngờ,1,False
+phone,A,bẩn,1,True
+phone,A,cao,1,False
+phone,A,chu đáo,1,False
+phone,A,chính xác,1,False
+phone,A,chủ yếu,1,False
+phone,A,cơ bản,1,False
+phone,A,cần thiết,1,False
+phone,N,hàng,48,True
+phone,N,sản phẩm,16,True
+phone,N,hãng,10,False
+phone,N,shop,9,True
+phone,N,giá,8,True
+phone,N,chất lượng,7,True
+phone,N,máy,7,True
+phone,N,điện thoại,7,True
+phone,N,hình,4,False
+phone,N,ko,4,True
+phone,N,màu,4,True
+phone,N,uy tín,4,False
+phone,N,ipad,3,False
+phone,N,tiki,3,True
+phone,N,tiếng,3,False
+phone,N,đóng gói,3,True
+phone,N,chuông,2,False
+phone,N,dt,2,False
+phone,N,dây,2,True
+phone,N,dịch vụ,2,True
+phone,N,dịp,2,False
+phone,N,nhu cầu,2,False
+phone,N,sp,2,True
+phone,N,số,2,False
+phone,N,tay,2,False
+phone,N,thời gian,2,False
+phone,N,37.990 k,1,False
+phone,N,39.990 k,1,False
+phone,N,a e,1,False
+phone,N,ace,1,False
+shoes_men,A,đẹp,152,True
+shoes_men,A,tốt,72,True
+shoes_men,A,nhanh,62,True
+shoes_men,A,đúng,50,True
+shoes_men,A,rộng,23,True
+shoes_men,A,cẩn thận,22,True
+shoes_men,A,hài lòng,22,True
+shoes_men,A,êm,21,True
+shoes_men,A,chắc chắn,18,True
+shoes_men,A,lâu,17,True
+shoes_men,A,bền,15,True
+shoes_men,A,đầy đủ,14,True
+shoes_men,A,nhỏ,13,False
+shoes_men,A,to,13,False
+shoes_men,A,mềm,12,True
+shoes_men,A,ổn,12,True
+shoes_men,A,cứng,11,False
+shoes_men,A,ok,10,True
+shoes_men,A,cao,8,False
+shoes_men,A,chắc,8,True
+shoes_men,A,dễ,8,False
+shoes_men,A,rẻ,8,True
+shoes_men,A,tạm,7,True
+shoes_men,A,ưng,7,True
+shoes_men,A,ngon,6,True
+shoes_men,A,nhanh chóng,6,True
+shoes_men,A,tệ,6,True
+shoes_men,A,êm chân,6,True
+shoes_men,A,khó,5,False
+shoes_men,A,sạch,5,True
+shoes_men,N,hàng,140,True
+shoes_men,N,giày,136,True
+shoes_men,N,chất lượng,82,True
+shoes_men,N,sản phẩm,74,True
+shoes_men,N,shop,61,True
+shoes_men,N,chân,48,False
+shoes_men,N,dép,37,True
+shoes_men,N,size,33,True
+shoes_men,N,da,24,True
+shoes_men,N,giá,23,True
+shoes_men,N,thời gian,22,False
+shoes_men,N,hộp,18,True
+shoes_men,N,hãng,17,False
+shoes_men,N,hình,17,False
+shoes_men,N,cỡ,15,False
+shoes_men,N,mẫu mã,15,True
+shoes_men,N,mẫu,13,True
+shoes_men,N,tiền,13,False
+shoes_men,N,đóng gói,13,True
+shoes_men,N,ko,12,True
+shoes_men,N,màu,11,True
+shoes_men,N,mùi,11,True
+shoes_men,N,quà,11,False
+shoes_men,N,sp,11,True
+shoes_men,N,tiki,10,True
+shoes_men,N,êm chân,10,True
+shoes_men,N,mũi,9,False
+shoes_men,N,giá cả,8,True
+shoes_men,N,keo,8,False
+shoes_men,N,khăn,8,False
+shoes_women,A,đẹp,70,True
+shoes_women,A,nhanh,34,True
+shoes_women,A,êm,29,True
+shoes_women,A,tốt,28,True
+shoes_women,A,đúng,23,True
+shoes_women,A,hài lòng,16,True
+shoes_women,A,nhỏ,15,False
+shoes_women,A,chắc chắn,14,True
+shoes_women,A,cẩn thận,14,True
+shoes_women,A,mềm,13,True
+shoes_women,A,rộng,13,True
+shoes_women,A,thoải mái,12,True
+shoes_women,A,nhẹ,11,True
+shoes_women,A,bền,9,True
+shoes_women,A,cao,9,False
+shoes_women,A,bình thường,7,True
+shoes_women,A,lâu,6,True
+shoes_women,A,êm chân,6,True
+shoes_women,A,cứng,5,False
+shoes_women,A,to,5,False
+shoes_women,A,ổn,5,True
+shoes_women,A,dễ,4,False
+shoes_women,A,già,4,False
+shoes_women,A,hợp lý,4,True
+shoes_women,A,sạch,4,True
+shoes_women,A,đen,4,False
+shoes_women,A,chật,3,True
+shoes_women,A,chắc,3,True
+shoes_women,A,dày,3,False
+shoes_women,A,gần,3,False
+shoes_women,N,giày,72,True
+shoes_women,N,hàng,58,True
+shoes_women,N,chân,53,False
+shoes_women,N,size,48,True
+shoes_women,N,shop,30,True
+shoes_women,N,sản phẩm,26,True
+shoes_women,N,chất lượng,23,True
+shoes_women,N,dép,22,True
+shoes_women,N,da,15,True
+shoes_women,N,giá,12,True
+shoes_women,N,hình,12,False
+shoes_women,N,chất liệu,11,True
+shoes_women,N,êm chân,11,True
+shoes_women,N,mẫu,10,True
+shoes_women,N,tiền,9,False
+shoes_women,N,da mềm,8,False
+shoes_women,N,mẫu mã,8,True
+shoes_women,N,màu,7,True
+shoes_women,N,sp,7,True
+shoes_women,N,keo,6,False
+shoes_women,N,kiểu dáng,6,True
+shoes_women,N,ko,6,True
+shoes_women,N,mẹ,6,False
+shoes_women,N,thời gian,6,False
+shoes_women,N,form,5,True
+shoes_women,N,nhiệt tình,5,True
+shoes_women,N,độ,5,False
+shoes_women,N,giày dép,4,False
+shoes_women,N,giầy,4,False
+shoes_women,N,giống hình,4,True
+sports,A,tốt,195,True
+sports,A,nhanh,157,True
+sports,A,đẹp,150,True
+sports,A,đúng,97,True
+sports,A,chắc chắn,82,True
+sports,A,rõ,64,True
+sports,A,hài lòng,55,True
+sports,A,ổn,54,True
+sports,A,cẩn thận,50,True
+sports,A,thoải mái,48,True
+sports,A,xanh,35,False
+sports,A,mờ,33,True
+sports,A,dễ,32,False
+sports,A,chắc,23,True
+sports,A,cao,22,False
+sports,A,kém,20,True
+sports,A,êm,19,True
+sports,A,nặng,17,False
+sports,A,ok,17,True
+sports,A,thấp,17,False
+sports,A,đen,17,False
+sports,A,bền,15,True
+sports,A,khít,15,False
+sports,A,nhanh chóng,15,True
+sports,A,nhỏ,15,False
+sports,A,rẻ,15,True
+sports,A,sai,15,True
+sports,A,dày,14,False
+sports,A,lâu,14,True
+sports,A,xịn,14,True
+sports,N,hàng,327,True
+sports,N,sản phẩm,179,True
+sports,N,kính,166,False
+sports,N,chất lượng,155,True
+sports,N,màu,129,True
+sports,N,nước,95,False
+sports,N,shop,74,True
+sports,N,ko,73,True
+sports,N,giá,63,True
+sports,N,dây,58,True
+sports,N,độ,48,False
+sports,N,mắt,46,False
+sports,N,tay,44,False
+sports,N,đóng gói,38,True
+sports,N,hộp,37,True
+sports,N,tiền,35,False
+sports,N,thảm,34,False
+sports,N,bé,30,False
+sports,N,tạ,30,False
+sports,N,túi,28,True
+sports,N,hình,27,False
+sports,N,ok,26,True
+sports,N,nhà,25,False
+sports,N,mặt,23,False
+sports,N,thời gian,21,False
+sports,N,nhựa,20,False
+sports,N,sp,20,True
+sports,N,cao su,18,False
+sports,N,mùi,18,True
+sports,N,chỗ,17,False
+toys_baby,A,nhanh,397,True
+toys_baby,A,tốt,283,True
+toys_baby,A,cẩn thận,155,True
+toys_baby,A,rẻ,116,True
+toys_baby,A,xa,90,False
+toys_baby,A,đúng,88,True
+toys_baby,A,dễ,68,False
+toys_baby,A,hài lòng,61,True
+toys_baby,A,ngon,56,True
+toys_baby,A,yên tâm,54,False
+toys_baby,A,lâu,50,True
+toys_baby,A,thơm,48,True
+toys_baby,A,chắc chắn,39,True
+toys_baby,A,méo,38,False
+toys_baby,A,ổn,38,True
+toys_baby,A,mát,36,True
+toys_baby,A,kỹ,29,True
+toys_baby,A,gần,26,False
+toys_baby,A,đẹp,25,True
+toys_baby,A,nhỏ,24,False
+toys_baby,A,dài,21,False
+toys_baby,A,hợp lý,21,True
+toys_baby,A,móp,19,True
+toys_baby,A,cũ,18,True
+toys_baby,A,nhanh chóng,17,True
+toys_baby,A,nguyên vẹn,16,True
+toys_baby,A,tệ,16,True
+toys_baby,A,chậm,15,True
+toys_baby,A,an tâm,14,False
+toys_baby,A,to,14,False
+toys_baby,N,hàng,811,True
+toys_baby,N,sữa,558,True
+toys_baby,N,sản phẩm,255,True
+toys_baby,N,bé,232,False
+toys_baby,N,hộp,226,True
+toys_baby,N,giá,191,True
+toys_baby,N,chất lượng,182,True
+toys_baby,N,tiki,130,True
+toys_baby,N,hãng,116,False
+toys_baby,N,đóng gói,108,True
+toys_baby,N,nhà,79,False
+toys_baby,N,ko,71,True
+toys_baby,N,date,69,True
+toys_baby,N,shop,68,True
+toys_baby,N,mẹ,47,False
+toys_baby,N,quà,39,False
+toys_baby,N,nắp,37,True
+toys_baby,N,sp,35,True
+toys_baby,N,vị,35,True
+toys_baby,N,hạn,34,False
+toys_baby,N,thùng,34,False
+toys_baby,N,số,30,False
+toys_baby,N,nan,29,False
+toys_baby,N,giá cả,26,True
+toys_baby,N,tiêu hóa,26,False
+toys_baby,N,đề kháng,25,False
+toys_baby,N,khách hàng,24,True
+toys_baby,N,mùi,24,True
+toys_baby,N,optipro,24,False
+toys_baby,N,ok,23,True
+vehicles,A,tốt,133,True
+vehicles,A,nhanh,92,True
+vehicles,A,đúng,68,True
+vehicles,A,đẹp,50,True
+vehicles,A,cẩn thận,44,True
+vehicles,A,ổn,31,True
+vehicles,A,chắc chắn,30,True
+vehicles,A,nhỏ,29,False
+vehicles,A,hài lòng,26,True
+vehicles,A,dày,23,False
+vehicles,A,sạch,23,True
+vehicles,A,dễ,20,False
+vehicles,A,bền,16,True
+vehicles,A,lâu,15,True
+vehicles,A,cao,14,False
+vehicles,A,khô,14,False
+vehicles,A,gọn,12,False
+vehicles,A,to,12,False
+vehicles,A,tuyệt vời,12,True
+vehicles,A,đầy đủ,12,True
+vehicles,A,chắc,11,True
+vehicles,A,rẻ,11,True
+vehicles,A,kém,10,True
+vehicles,A,kỹ,10,True
+vehicles,A,khó,9,False
+vehicles,A,tạm,9,True
+vehicles,A,bình thường,8,True
+vehicles,A,hợp lý,8,True
+vehicles,A,lớn,8,False
+vehicles,A,dễ dàng,7,False
+vehicles,N,hàng,234,True
+vehicles,N,sản phẩm,145,True
+vehicles,N,xe,105,True
+vehicles,N,chất lượng,101,True
+vehicles,N,keo,54,False
+vehicles,N,ko,40,True
+vehicles,N,giá,35,True
+vehicles,N,tiền,32,False
+vehicles,N,shop,31,True
+vehicles,N,kính,30,False
+vehicles,N,đóng gói,29,True
+vehicles,N,nước,28,False
+vehicles,N,nhựa,27,False
+vehicles,N,màu,26,True
+vehicles,N,chai,24,False
+vehicles,N,thời gian,24,False
+vehicles,N,bạt,23,False
+vehicles,N,số,23,False
+vehicles,N,vết,21,False
+vehicles,N,ok,20,True
+vehicles,N,sp,20,True
+vehicles,N,chuông,19,False
+vehicles,N,hãng,18,False
+vehicles,N,nhà,18,False
+vehicles,N,hình,17,False
+vehicles,N,mùi,15,True
+vehicles,N,trùm,15,False
+vehicles,N,vải,15,True
+vehicles,N,độ,15,False
+vehicles,N,mặt,14,False
+watches_jewelry,A,đẹp,82,True
+watches_jewelry,A,tốt,34,True
+watches_jewelry,A,nhanh,33,True
+watches_jewelry,A,đúng,33,True
+watches_jewelry,A,nhỏ,22,False
+watches_jewelry,A,đen,16,False
+watches_jewelry,A,ổn,16,True
+watches_jewelry,A,cẩn thận,11,True
+watches_jewelry,A,cứng,11,False
+watches_jewelry,A,bền,10,True
+watches_jewelry,A,hài lòng,8,True
+watches_jewelry,A,lâu,8,True
+watches_jewelry,A,rẻ,8,True
+watches_jewelry,A,to,8,False
+watches_jewelry,A,khó,7,False
+watches_jewelry,A,chắc chắn,6,True
+watches_jewelry,A,mềm,6,True
+watches_jewelry,A,dễ,5,False
+watches_jewelry,A,trắng,5,False
+watches_jewelry,A,tuyệt vời,5,True
+watches_jewelry,A,ngắn,4,False
+watches_jewelry,A,sáng,4,False
+watches_jewelry,A,buồn,3,False
+watches_jewelry,A,bình thường,3,True
+watches_jewelry,A,cao,3,False
+watches_jewelry,A,cũ,3,True
+watches_jewelry,A,dài,3,False
+watches_jewelry,A,dày,3,False
+watches_jewelry,A,kém,3,True
+watches_jewelry,A,nâu,3,False
+watches_jewelry,N,hàng,76,True
+watches_jewelry,N,dây,58,True
+watches_jewelry,N,sản phẩm,47,True
+watches_jewelry,N,màu,36,True
+watches_jewelry,N,chất lượng,32,True
+watches_jewelry,N,shop,23,True
+watches_jewelry,N,đồng hồ,22,True
+watches_jewelry,N,giá,19,True
+watches_jewelry,N,ko,19,True
+watches_jewelry,N,da,16,True
+watches_jewelry,N,hình,16,False
+watches_jewelry,N,size,15,True
+watches_jewelry,N,tai,15,False
+watches_jewelry,N,tay,15,False
+watches_jewelry,N,bông,11,False
+watches_jewelry,N,hạt,11,False
+watches_jewelry,N,mm,10,False
+watches_jewelry,N,thời gian,9,False
+watches_jewelry,N,bạc,8,False
+watches_jewelry,N,đóng gói,8,True
+watches_jewelry,N,độ,8,False
+watches_jewelry,N,chốt,7,False
+watches_jewelry,N,dụng cụ,7,False
+watches_jewelry,N,hộp,7,True
+watches_jewelry,N,nhau,7,False
+watches_jewelry,N,ok,7,True
+watches_jewelry,N,gỗ,6,False
+watches_jewelry,N,hình ảnh,6,False
+watches_jewelry,N,hơi,6,True
+watches_jewelry,N,mẫu,6,True
