@@ -5,10 +5,10 @@
 <text class="m" x="620" y="28" font-size="12" text-anchor="end">đếm ô đã tích trong TEAM_ASSIGNMENT.md</text>
 <text class="t" x="20" y="64" font-size="14" font-weight="600">A · Giang</text>
 <rect class="bg" x="120" y="52" width="300" height="14" rx="7"/>
-<rect class="fg" x="120" y="52" width="150.0" height="14" rx="7"/>
-<text class="t" x="432" y="64" font-size="14" font-weight="600">50%</text>
-<text class="m" x="478" y="64" font-size="12">1/5 việc</text>
-<text class="m" x="120" y="82" font-size="11">T1 1/1 · T2 0/4</text>
+<rect class="fg" x="120" y="52" width="225.0" height="14" rx="7"/>
+<text class="t" x="432" y="64" font-size="14" font-weight="600">75%</text>
+<text class="m" x="478" y="64" font-size="12">3/5 việc</text>
+<text class="m" x="120" y="82" font-size="11">T1 1/1 · T2 2/4</text>
 <text class="t" x="20" y="110" font-size="14" font-weight="600">B · Phúc</text>
 <rect class="bg" x="120" y="98" width="300" height="14" rx="7"/>
 <rect class="fg" x="120" y="98" width="150.0" height="14" rx="7"/>
