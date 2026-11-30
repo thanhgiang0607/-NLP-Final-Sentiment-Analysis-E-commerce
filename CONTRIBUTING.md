@@ -72,6 +72,7 @@ git push -u origin feat/dung-preannotate
 
 - **`git add` từng file cụ thể**, hạn chế `git add .` / `git add -A` để không lỡ đưa file rác lên. Luôn xem `git status` trước khi commit.
 - Sau khi mở PR, **commit tiếp vào chính branch đó** rồi `git push` → PR tự cập nhật, không cần mở PR mới.
+- **Tích ô việc của mình** trong `TEAM_ASSIGNMENT.md` (`- [ ]` → `- [x]`) ngay trong PR đó. Khi PR được merge, thanh tiến độ ở README tự cập nhật (GitHub Action `progress`, chạy `tools/progress.py`). Xem trước: `python3 tools/progress.py`.
 
 ### Khi `main` đã có thay đổi mới (người khác vừa merge)
 

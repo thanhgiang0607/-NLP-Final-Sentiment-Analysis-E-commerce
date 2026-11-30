@@ -1,0 +1,52 @@
+# Vẽ lại thanh tiến độ mỗi khi TEAM_ASSIGNMENT.md trên main thay đổi.
+# Ảnh được đẩy lên branch riêng `progress` (main có luật bắt buộc PR nên bot không đẩy thẳng vào main được).
+# README.md hiển thị ảnh từ branch đó.
+name: progress
+
+on:
+  push:
+    branches: [main]
+    paths: [TEAM_ASSIGNMENT.md, tools/progress.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: progress
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Đếm và vẽ
+        run: |
+          python3 tools/progress.py --svg /tmp/progress.svg >> "$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+
+      - name: Đẩy ảnh lên branch progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin progress >/dev/null; then
+            git fetch origin progress
+            git switch progress
+          else
+            git switch --orphan progress
+          fi
+          git rm -rq --cached . 2>/dev/null || true
+          cp /tmp/progress.svg progress.svg
+          git add progress.svg
+          if git diff --cached --quiet; then
+            echo "Không đổi"
+          else
+            git commit -m "chore: cập nhật tiến độ từ ${GITHUB_SHA::7}"
+            git push origin progress
+          fi
