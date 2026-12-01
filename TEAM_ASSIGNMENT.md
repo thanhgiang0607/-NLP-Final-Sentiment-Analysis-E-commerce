@@ -218,8 +218,8 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
 
 #### C – Dũng: Lexicon v2 + chọn câu + file import
 
-- [ ] **`labeling/lexicon.json` v2** (ngày 1–2):
-  - `lâu` đứng riêng đang bị bôi là chê ("Cầm lâu", "Đeo lâu") → đổi thành cụm `giao lâu`, `hơi lâu`, `lâu quá`...
+- [x] **`labeling/lexicon.json` v2** (ngày 1–2):
+  - `lâu` đứng riêng đang bị bôi là chê ("Cầm lâu", "Đeo lâu") → đổi thành cụm `hơi lâu`, `lâu quá`, `rất lâu`... **Không** thêm cụm có dính khía cạnh như `giao lâu`: `giao` đã là `aspect` nên cả cụm sẽ thành 1 OP_NEG, mất khía cạnh (khác với "giao nhanh" → (giao, nhanh)). Gợi ý sai ranh giới còn tệ hơn không gợi ý, vì người gán dễ giữ nguyên.
   - thêm `không có` vào `negation` ("không có mùi hôi" đang ra chê);
   - bổ sung từ trong **`reports/eda/lexicon_candidates.csv`** (của Giang, xem bên dưới);
   - thêm `"\n"` vào `BREAK` trong `preannotate.py`: `clean.csv` giữ xuống dòng, nhiều review tách ý bằng xuống dòng ("Giao hàng nhanh\nĐóng gói cẩn thận");
@@ -238,7 +238,9 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - danh từ là **đối tượng được nhận xét** (`tốc độ`, `hình ảnh`, `âm thanh`, `bàn phím`) → `aspect`;
   - tính từ **có khen / chê** → `op_pos` (`dễ`, `gọn`, `yên tâm`, `ổn định`) hoặc `op_neg` (`méo`, `khó`);
   - **bỏ qua:** từ mô tả khách quan (màu `đen`, `trắng`; `to`, `dài` khi không rõ khen hay chê), từ chung chung (`nước`, `nhà`, `tiền`), từ bị gắn nhầm từ loại;
-  - từ khen hay chê tuỳ ngữ cảnh (`nặng`, `to`, `nhỏ`) → đừng thêm đứng riêng, thêm dạng cụm (`hơi nặng`, `nhỏ quá`) như cách đã làm với `lâu`.
+  - từ khen hay chê tuỳ ngữ cảnh (`nặng`, `to`, `nhỏ`) → đừng thêm đứng riêng, thêm dạng cụm (`hơi nặng`, `nhỏ quá`) như cách đã làm với `lâu`;
+  - thêm từ khen đứng riêng thì kiểm tra cụm chê bắt đầu bằng từ đó: `dễ` là khen nhưng `dễ bị`, `dễ rách`, `dễ gãy` là chê → thêm các cụm này vào `op_neg` (lexicon ưu tiên cụm dài nhất);
+  - cụm ý kiến **không được chứa từ khía cạnh** (xem ví dụ `giao lâu` ở trên).
 - [x] **`labeling/split_data.py`** (ngày 3, cần `clean.csv` của Giang):
   ```bash
   python3 labeling/split_data.py --input data/processed/clean.csv --pilot 100 --test 600 --val 400 --out data/splits
@@ -254,7 +256,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   python3 labeling/make_tasks.py --input data/processed/pilot.csv --phase w2 --pilot
   ```
   Đưa 4 file `w2_*_pilot.json` lên `Drive/tasks/w2/`.
-- [ ] **Thêm `--ids` cho `preannotate.py`** (bôi gợi ý cho đúng danh sách ID thay vì lấy ngẫu nhiên `--n`).
+- [x] **Thêm `--ids` cho `preannotate.py`** (bôi gợi ý cho đúng danh sách ID thay vì lấy ngẫu nhiên `--n`).
 - [ ] **Ngày 7:** cập nhật lexicon theo luật mới của guideline v1, rồi tạo file import tuần 3:
   ```bash
   python3 labeling/preannotate.py --input data/processed/clean.csv --ids data/splits/test_ids.txt --out data/processed/test_preannotated.json
