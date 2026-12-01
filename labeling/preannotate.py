@@ -44,7 +44,7 @@ ASP, NOT = tup(L["aspect"]), tup(L["not_aspect"])
 OP = {tuple(canon(x) for x in w.split()): p for p in ("pos", "neg", "neu") for w in L["op_" + p]}
 NEG, BEF, AFT = tup(L["negation"]), tup(L["intensifier"]["before"]), tup(L["intensifier"]["after"])
 FLIP = {"pos": "neg", "neg": "pos", "neu": "neu"}
-BREAK = {".", "!", "?", ";", "nhưng"}
+BREAK = {".", "!", "?", ";", "nhưng", "\n"}
 # Cụm dài nhất trong lexicon (vd "không có gì đặc biệt" = 5 từ), không ghi cứng
 MAXN = max(len(k) for lex in (ASP, NOT, OP, NEG, BEF, AFT) for k in lex)
 
@@ -86,7 +86,8 @@ def annotate(text):
             i += a
         else:
             i += 1
-    clause = [sum(w in BREAK for w in low[:t]) for t in range(len(low))]
+    gaps = ["\n" if t and "\n" in text[toks[t - 1][1]:toks[t][0]] else "" for t in range(len(toks))]
+    clause = [sum(w in BREAK for w in low[:t]) + sum(g in BREAK for g in gaps[:t + 1]) for t in range(len(low))]
     spans = [Span(toks[a][0], toks[b - 1][1], lab, text[toks[a][0]:toks[b - 1][1]]) for a, b, lab in found]
     pairs = []
     for o, (a, _, lab) in enumerate(found):
@@ -102,13 +103,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", required=True)
     ap.add_argument("--n", type=int, default=20)
+    ap.add_argument("--ids")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
     df = pd.read_csv(args.input)
     # NFC: một số review lưu dấu rời (NFD) → \w tách sai từ, lexicon không khớp
     df["content"] = df.content.fillna("").map(lambda t: unicodedata.normalize("NFC", t))
-    df = df[df.content.fillna("").str.split().str.len().between(10, 80)].sample(args.n, random_state=42)
+    if args.ids:
+        ids = open(args.ids).read().split()
+        df = df.set_index(df.review_id.astype(str)).loc[ids].reset_index(drop=True)
+    else:
+        df = df[df.content.fillna("").str.split().str.len().between(10, 80)].sample(args.n, random_state=42)
     rows = json.loads(df[["review_id", "content", "rating", "product_name", "category"]].to_json(orient="records", force_ascii=False))
     tasks, counts = [], []
     for r in rows:
