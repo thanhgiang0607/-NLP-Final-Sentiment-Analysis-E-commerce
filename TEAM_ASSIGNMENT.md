@@ -239,7 +239,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - tính từ **có khen / chê** → `op_pos` (`dễ`, `gọn`, `yên tâm`, `ổn định`) hoặc `op_neg` (`méo`, `khó`);
   - **bỏ qua:** từ mô tả khách quan (màu `đen`, `trắng`; `to`, `dài` khi không rõ khen hay chê), từ chung chung (`nước`, `nhà`, `tiền`), từ bị gắn nhầm từ loại;
   - từ khen hay chê tuỳ ngữ cảnh (`nặng`, `to`, `nhỏ`) → đừng thêm đứng riêng, thêm dạng cụm (`hơi nặng`, `nhỏ quá`) như cách đã làm với `lâu`.
-- [ ] **`labeling/split_data.py`** (ngày 3, cần `clean.csv` của Giang):
+- [x] **`labeling/split_data.py`** (ngày 3, cần `clean.csv` của Giang):
   ```bash
   python3 labeling/split_data.py --input data/processed/clean.csv --pilot 100 --test 600 --val 400 --out data/splits
   ```
@@ -248,7 +248,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - Phân tầng theo ngành hàng + rating (§5.2): chia theo tỉ lệ, mỗi ngành tối thiểu ~30–50 câu (ngành thiếu thì lấy hết); **lấy thêm câu 1–3 sao**, ghi rõ tỉ lệ.
   - Câu cùng 1 sản phẩm không nên dồn hết vào 1 tập.
   - **Commit 3 file ID lên git** để đóng băng: file nhỏ, không chứa nội dung review, `data/splits/` không bị `.gitignore` chặn.
-- [ ] **File pilot** (tối ngày 3), không có gợi ý:
+- [x] **File pilot** (tối ngày 3), không có gợi ý:
   ```bash
   # lấy 100 dòng theo pilot_ids.txt từ clean.csv → data/processed/pilot.csv, rồi:
   python3 labeling/make_tasks.py --input data/processed/pilot.csv --phase w2 --pilot
