@@ -1,3 +1,11 @@
+"""Chọn và đóng băng ID pilot / test / val từ clean.csv (PROJECT_PLAN.md §5.2).
+
+    python3 labeling/split_data.py --input data/processed/clean.csv --pilot 100 --test 600 --val 400 --out data/splits
+
+Đầu ra trong --out: pilot_ids.txt, test_ids.txt, val_ids.txt (mỗi dòng 1 review_id)
+và stats.csv (số câu theo tập × ngành × rating). Cùng --seed thì ra giống hệt.
+"""
+
 import argparse
 from pathlib import Path
 
@@ -45,6 +53,7 @@ def main():
     chosen = pd.concat([pick(pool[pool.category == c], n) for c, n in q.items()])
     chosen = chosen.assign(low=chosen.rating <= 3).sort_values(["category", "low", "product_id"], kind="stable")
 
+    assert len(chosen) == sum(sizes.values())
     order = sorted(((j + 0.5) / n, name) for name, n in sizes.items() for j in range(n))
     chosen["split"] = [name for _, name in order[: len(chosen)]]
 
