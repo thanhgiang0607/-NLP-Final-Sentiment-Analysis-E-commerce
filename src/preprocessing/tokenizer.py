@@ -111,9 +111,9 @@ def _pyvi_char_spans(text: str) -> list[tuple[int, int]]:
     return out
 
 
-def phobert_groups(text: str, tags: list[str] | None = None) -> list[list[int]]:
+def phobert_groups(text: str) -> list[list[int]]:
     """Gom các từ của words(text) thành từ ghép theo pyvi, vd [chất], [vải], [tư, vấn].
-    Nếu có tags: tách từ ghép ra ở chỗ bắt đầu cụm mới, để ranh giới cụm từ không bị mất."""
+    Chỉ dựa vào văn bản (không dùng nhãn), để lúc train, lúc dự đoán và lúc chấm test tách giống nhau."""
     toks = words(text)
     try:
         segs = _pyvi_char_spans(text)
@@ -123,12 +123,7 @@ def phobert_groups(text: str, tags: list[str] | None = None) -> list[list[int]]:
     groups, last_seg = [], None
     for i, (a, _) in enumerate(toks):
         seg = next((k for k, (s, e) in enumerate(segs) if s <= a < e), None)
-        new_group = seg is None or seg != last_seg or not groups
-        if tags is not None and groups and not new_group:
-            prev_tag, tag = tags[groups[-1][-1]], tags[i]
-            if tag.startswith("B-") or prev_tag[2:] != tag[2:]:
-                new_group = True
-        if new_group:
+        if seg is None or seg != last_seg or not groups:
             groups.append([i])
         else:
             groups[-1].append(i)
@@ -145,12 +140,14 @@ def _group_text(text: str, toks, group: list[int]) -> str:
     return s
 
 
+
 def align_phobert(text: str, spans: list[Span] | None, tok, max_length: int = 256) -> dict:
     """Mã hoá câu cho PhoBERT. Nhãn của từ ghép = nhãn của âm tiết đầu, gán cho sub-token đầu.
+    Cụm từ cắt ngang từ ghép sẽ bị lệch ranh giới: đó là mức trần của PhoBERT do tách từ.
     Trả về input_ids, attention_mask, labels, groups (dùng khi dự đoán) và seg_text (câu đã tách từ)."""
     toks = words(text)
     tags = spans_to_bio(text, spans) if spans is not None else None
-    groups = phobert_groups(text, tags)
+    groups = phobert_groups(text)
 
     ids, labels = [tok.cls_token_id], [IGNORE]
     for g in groups:
