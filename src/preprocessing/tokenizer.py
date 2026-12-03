@@ -1,3 +1,28 @@
+"""Tiền xử lý lớp 2 (PROJECT_PLAN.md §6): cụm từ ↔ BIO ↔ sub-token, giữ vị trí ký tự gốc.
+
+Tách từ bằng words() của labeling/ls_common.py, giống agreement.py, nên BIO hai bên giống nhau.
+
+Dùng trong code:
+    from src.preprocessing.tokenizer import (spans_to_bio, bio_to_spans, align_visobert,
+                                             align_phobert, normalize_sentence)
+    tags = spans_to_bio(text, spans)                 # cụm từ → 1 nhãn BIO mỗi từ
+    spans = bio_to_spans(text, tags)                 # ngược lại
+    enc = align_visobert(text, spans, tok)           # input_ids, labels (-100 cho sub-token phụ), word_ids
+    enc = align_phobert(text, spans, tok)            # tách từ bằng pyvi; spans=None khi chỉ dự đoán
+    feats = normalize_sentence(text)                 # đặc trưng cho CRF / BiLSTM (teencode, emoji...)
+
+Chạy test (cụm từ → BIO → cụm từ phải ra đúng như cũ):
+    python3 src/preprocessing/tokenizer.py --test data/processed/preannotated_20.json
+    python3 src/preprocessing/tokenizer.py --test exports/w2/w2_*_pilot.json                     # 4 file export pilot
+    python3 src/preprocessing/tokenizer.py --test exports/w2/w2_*_pilot.json --model visobert    # cần transformers
+    python3 src/preprocessing/tokenizer.py --test exports/w2/w2_*_pilot.json --model phobert     # cần transformers + pyvi
+
+exports/w2/ = thư mục chứa 4 file export tải từ Drive exports/w2/ (đổi đường dẫn theo máy mình).
+--test nhận file task có gợi ý (predictions) hoặc file export Label Studio (annotations).
+In số câu khớp 100% và liệt kê từng câu lệch (cụm thiếu / thừa).
+BIO và ViSoBERT phải khớp 100%. PhoBERT thường thấp hơn: cụm cắt ngang từ ghép của pyvi
+(vd chỉ bôi "giá" trong "đánh_giá") bị lệch ranh giới. Đó là mức trần của PhoBERT, ghi số này vào báo cáo.
+"""
 from __future__ import annotations
 
 import argparse
