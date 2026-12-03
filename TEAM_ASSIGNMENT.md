@@ -279,7 +279,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - Ngày 3: thử trên `data/processed/preannotated_20.json` (gợi ý của Dũng), chưa cần chờ pilot.
   - Ngày 6: chạy lại trên 4 file export pilot.
   - In số câu khớp 100%, liệt kê câu lệch.
-- [ ] **`src/preprocessing/teencode_dict.json` v1** (PR `data/hang-teencode-v1`), dùng **`reports/eda/short_words.csv`** của Giang (hoặc ô phụ lục trong notebook 00):
+- [x] **`src/preprocessing/teencode_dict.json` v1** (PR `data/hang-teencode-v1`), dùng **`reports/eda/short_words.csv`** của Giang (hoặc ô phụ lục trong notebook 00):
   - thêm `vs` → với, `rat` → rất, `bt` → bình thường...;
 
   **`short_words.csv` dùng làm gì:** `teencode_dict.json` dùng **cho mô hình** CRF / BiLSTM (tuần 6): trước khi tính đặc trưng, `normalize_word()` đổi `ko` → `không`, `dc` → `được`, để mô hình hiểu `ko tốt` và `không tốt` là một. Văn bản gán nhãn **không** bị sửa. File này liệt kê từ ngắn (≤ 4 chữ, không dấu) hay gặp trong dữ liệu sạch mà **có vẻ** là teencode, để chọn từ thêm vào từ điển.
@@ -293,8 +293,8 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   | `vd` | 1 đoạn câu ví dụ (≤ 60 ký tự) để đoán nghĩa |
 
   Cách dùng: lọc `da_co_trong_teencode = False`, đọc từ trên xuống, xem cột `vd`:
-  - **thêm:** viết tắt rõ nghĩa (`bt` → `bình thường`, `nc` → `nước`, `sx` → `sản xuất`, `hsd` → `hạn sử dụng`) và từ thiếu dấu **chỉ có một nghĩa** (`rat` → `rất`, `cung` → `cũng`);
-  - **không thêm:** từ có nghĩa riêng (`con`, `may`, `nay`, `hai`, `ban`: `con` có thể đúng là "con", đổi thành "còn" sẽ sai); từ tiếng Anh / thương hiệu (`size`, `wifi`, `usb`, `tiki`) giữ nguyên;
+  - **thêm:** viết tắt rõ nghĩa (`bt` → `bình thường`, `nc` → `nước`, `sx` → `sản xuất`, `hsd` → `hạn sử dụng`) và từ thiếu dấu **chỉ có một nghĩa** (`rat` → `rất`, `voi` → `với`);
+  - **không thêm:** từ có nghĩa riêng (`con`, `may`, `nay`, `hai`, `ban`: `con` có thể đúng là "con", đổi thành "còn" sẽ sai). `normalize_word` đổi từng từ, không nhìn câu, nên phải đếm ngữ cảnh trong `clean.csv` trước khi thêm: `cung` ("nhà **cung** cấp"), `va` ("**va** đập"), `phai` ("**phai** màu"), `thi` ("**thi** thoảng") đều có nghĩa riêng, không thêm; từ tiếng Anh / thương hiệu (`size`, `wifi`, `usb`, `tiki`) giữ nguyên;
   - cột `bo_dau_cua` chỉ là **đoán**: `anh` → `ảnh`, `tui` → `túi` là sai trong đa số câu, phải xem `vd`.
   - bỏ 12 khoá không xuất hiện lần nào (`k0`, `dzậy`, `jz`, `ghang`, `vchuyen`, `authentic`, `dthoai`, `cluong`, `oge`, `thôy`, `lmj`, `camon`);
   - cân nhắc bỏ `hông` ("bên hông").
