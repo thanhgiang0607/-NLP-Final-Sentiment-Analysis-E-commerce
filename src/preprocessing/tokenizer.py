@@ -41,6 +41,7 @@ LABELS = ["O", "B-ASP", "I-ASP", "B-POS", "I-POS", "B-NEU", "I-NEU", "B-NEG", "I
 LABEL2ID = {l: i for i, l in enumerate(LABELS)}
 ID2LABEL = {i: l for i, l in enumerate(LABELS)}
 IGNORE = -100  # PyTorch bỏ qua nhãn này khi tính loss
+STOP_PUNCT = set(",.;:!?…()[]\"'")  # dấu câu ngắt, không nối vào cụm khi dính chung sub-token
 
 TAG_TO_LABEL = {"ASP": ASPECT, "POS": "OP_POS", "NEU": "OP_NEU", "NEG": "OP_NEG"}
 
@@ -102,13 +103,25 @@ def align_visobert(text: str, spans: list[Span] | None, tok, max_length: int = 2
     }
 
 
-def visobert_to_tags(word_ids: list, pred_ids: list[int], n_words: int) -> list[str]:
-    """Dự đoán theo sub-token → nhãn theo từ (lấy sub-token đầu). Từ không có token nào (bị cắt) = O."""
-    tags, seen = ["O"] * n_words, set()
+def visobert_to_tags(word_ids: list, pred_ids: list[int], text: str) -> list[str]:
+    """Dự đoán theo sub-token → nhãn theo từ (lấy sub-token đầu). Từ bị cắt (sau max_length) = O.
+
+    Một sub-token có thể chứa nhiều từ: `***` (3 từ `*`), `/7` (`/` + `7`), `5*`. Khi đó word_ids chỉ
+    ghi từ đầu; các từ còn lại nằm chung token với từ đứng trước nên lấy nhãn nối tiếp (I-) của từ đó,
+    trừ dấu câu ngắt (`,` `.` ...) vì người gán không bôi dấu câu cuối cụm (vd token `1,`).
+    Câu đã lọc 10–80 từ nên không bị cắt ở max_length=256; nếu có bị cắt thì đuôi cũng chỉ là I- nối tiếp.
+    """
+    spans_w = words(text)
+    # dấu câu ngắt = dấu câu đứng cuối chữ (sau nó là khoảng trắng/hết câu); "." trong "39.990k" không tính
+    stop = [text[a:b] in STOP_PUNCT and (b == len(text) or text[b].isspace()) for a, b in spans_w]
+    tags, seen = ["O"] * len(spans_w), set()
     for w, p in zip(word_ids, pred_ids):
         if w is not None and w not in seen:
             tags[w] = ID2LABEL[int(p)]
             seen.add(w)
+    for w in range(1, len(spans_w)):
+        if w not in seen and tags[w - 1] != "O" and not stop[w]:
+            tags[w] = "I-" + tags[w - 1][2:]
     return tags
 
 
@@ -264,7 +277,7 @@ def run_test(paths: list[Path], model: str | None) -> None:
             tags = spans_to_bio(text, spans)
             if model == "visobert":
                 enc = align_visobert(text, spans, tok)
-                tags = visobert_to_tags(enc["word_ids"], [max(l, 0) for l in enc["labels"]], len(tags))
+                tags = visobert_to_tags(enc["word_ids"], [max(l, 0) for l in enc["labels"]], text)
             elif model == "phobert":
                 enc = align_phobert(text, spans, tok)
                 tags = phobert_to_tags(enc["groups"], enc["labels"], [max(l, 0) for l in enc["labels"]], len(tags))

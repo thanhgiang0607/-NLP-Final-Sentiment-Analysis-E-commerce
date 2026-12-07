@@ -161,10 +161,10 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
 
 | Người | Kết quả cuối tuần | Trạng thái |
 |---|---|---|
-| **A** Giang | `cleaner.py`, `clean.csv` trên Drive, `02_eda.ipynb` | ⬜ Chưa làm |
-| **B** Phúc | Kết quả đồng thuận pilot, `guideline.md` v1 | ⬜ Chưa làm |
-| **C** Dũng | Lexicon v2, ID pilot / test / val đóng băng trên git, file import tuần 3 trên Drive | ⬜ Chưa làm |
-| **D** Hằng | `tokenizer.py` có test, `teencode_dict.json` v1 | ⬜ Chưa làm |
+| **A** Giang | `cleaner.py`, `clean.csv` trên Drive, `02_eda.ipynb` | ✅ Xong |
+| **B** Phúc | Kết quả đồng thuận pilot, `guideline.md` v1 | 🟡 Đã có số đồng thuận, còn họp + guideline v1 |
+| **C** Dũng | Lexicon v2, ID pilot / test / val đóng băng trên git, file import tuần 3 trên Drive | 🟡 Còn file import tuần 3 (chờ guideline v1) |
+| **D** Hằng | `tokenizer.py` có test, `teencode_dict.json` v1 | ✅ Xong (còn chạy lại notebook 00) |
 
 #### A – Giang: Làm sạch dữ liệu (lớp 1) + EDA
 
@@ -180,7 +180,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - Đánh dấu spam quảng cáo thuần (vd *"AE qua nhóm mình săn sale…"*, 20223857). Câu vừa quảng cáo vừa có ý kiến thật thì **giữ lại** (đề xuất câu hỏi mở số 4).
   - Lọc 10–80 từ.
   - Cột đầu ra: `review_id, product_id, product_name, category, rating, content, n_words`. In thống kê: bao nhiêu câu bị bỏ ở mỗi bước.
-- [ ] **Đưa `clean.csv` lên Drive `raw/`** và báo nhóm. **Hạn: hết ngày 2**, vì Dũng cần file này để chọn câu pilot.
+- [x] **Đưa `clean.csv` lên Drive `raw/`** và báo nhóm. **Hạn: hết ngày 2**, vì Dũng cần file này để chọn câu pilot.
 - [x] **`notebooks/02_eda.ipynb`** (§4, trên dữ liệu thô và dữ liệu sạch):
   - phân bố rating, độ dài, % review trống, theo ngành hàng, theo thời gian;
   - trùng lặp, spam, tần suất emoji;
@@ -188,18 +188,28 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - đếm **từ ngắn không dấu hay gặp** → `reports/eda/short_words.csv` → gửi Hằng làm teencode v1;
   - **top danh từ / tính từ** theo ngành (POS bằng `underthesea`), đánh dấu từ nào **chưa có trong `lexicon.json`** → `reports/eda/lexicon_candidates.csv` → gửi Dũng.
   - Hai file trên là **danh sách gợi ý do máy đếm**, còn lẫn từ không phù hợp: người nhận đọc và chọn từng từ, **không chép nguyên file** vào từ điển. Cách dùng: xem mục của Dũng (lexicon v2) và Hằng (teencode v1).
-- [ ] **Gán pilot 100 câu** (ngày 4–5), export `w2_A_pilot.json` lên Drive `exports/w2/`.
+- [x] **Gán pilot 100 câu** (ngày 4–5), export `w2_A_pilot.json` lên Drive `exports/w2/`.
 
 **Xong khi:** `clean.csv` trên Drive trước ngày 3; `cleaner.py` + `02_eda.ipynb` đã merge; Dũng và Hằng đã nhận danh sách từ.
 
 #### B – Phúc: Pilot + guideline v1
 
-- [ ] **Ngày 1–2:** nhắc cả nhóm cài Label Studio và tạo project thử bằng `labeling/label_config.xml` (xem §11). Ai lỗi thì hỗ trợ trước ngày 4.
-- [ ] **Ngày 4–5:** cả nhóm gán `w2_<người>_pilot.json`.
+- [x] **Ngày 1–2:** nhắc cả nhóm cài Label Studio và tạo project thử bằng `labeling/label_config.xml` (xem §11). Ai lỗi thì hỗ trợ trước ngày 4.
+- [x] **Ngày 4–5:** cả nhóm gán `w2_<người>_pilot.json`. Mỗi người lấy đúng file mang chữ cái của mình:
+
+  | Chữ cái | Người | Import vào Label Studio (`Drive/tasks/w2/`) | Export lên `Drive/exports/w2/` |
+  |---|---|---|---|
+  | **A** | Giang | `w2_A_pilot.json` | `w2_A_pilot.json` |
+  | **B** | Phúc | `w2_B_pilot.json` | `w2_B_pilot.json` |
+  | **C** | Dũng | `w2_C_pilot.json` | `w2_C_pilot.json` |
+  | **D** | Hằng | `w2_D_pilot.json` | `w2_D_pilot.json` |
+
+  - 4 file có **cùng 100 câu**, chỉ khác tên người gán. `agreement.py` đọc chữ cái trong tên file để biết ai gán, nên **đặt tên sai = tính nhầm người**.
+  - Gán **độc lập**: không bàn với nhau, không xem bài người khác trước khi cả 4 người export xong.
   - Pilot **không có gợi ý**, để đo đúng mức hiểu guideline của từng người.
   - Gán theo `guideline.md` v0. Câu nào phân vân thì ghi lại `review_id` + lý do.
   - **Tối ngày 5:** mọi người export **JSON**, đổi tên đúng quy ước, đưa lên `Drive/exports/w2/`.
-- [ ] **Ngày 6:** đo độ đồng thuận:
+- [x] **Ngày 6:** đo độ đồng thuận:
   ```bash
   python3 labeling/agreement.py --exports labeling/exports/w2
   ```
@@ -263,19 +273,19 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   python3 labeling/make_tasks.py --input data/processed/test_preannotated.json --phase w3 --quota A=120 B=180 C=150 D=150 --cross-n 45
   ```
   Đưa file và `w3_manifest.csv` lên `Drive/tasks/w3/` **trước ngày đầu tuần 3**.
-- [ ] **Gán pilot 100 câu.**
+- [x] **Gán pilot 100 câu** (ngày 4–5), export `w2_C_pilot.json` lên Drive `exports/w2/`.
 
 **Xong khi:** 3 file ID đã trên git; file pilot lên Drive đúng hạn ngày 3; file tuần 3 lên Drive trước tuần 3.
 
 #### D – Hằng: `tokenizer.py` + teencode v1
 
-- [ ] **`src/preprocessing/tokenizer.py`** (§6 lớp 2):
+- [x] **`src/preprocessing/tokenizer.py`** (§6 lớp 2):
   - **Tách từ:** dùng lại `words()` trong `labeling/ls_common.py` (cùng cách tách với `agreement.py`, để BIO 2 bên giống nhau).
   - **Cụm từ ↔ BIO:** `spans_to_bio(text, spans)` và `bio_to_spans(text, tags)`.
   - **ViSoBERT:** `align_visobert(text, spans, tok)` dùng `return_offsets_mapping=True`; nhãn gán cho sub-token đầu của mỗi từ, các sub-token còn lại và `<s>`, `</s>` = `-100`.
   - **PhoBERT:** `align_phobert(text, spans, tok)` tách từ bằng pyvi (theo notebook 00). Pyvi thêm khoảng trắng trước dấu câu và nối bằng `_`, nên phải **căn lại về vị trí ký tự gốc**.
   - **Chuẩn hoá từng từ** cho CRF / BiLSTM: `normalize_word(w, prev)`: chữ thường, teencode, `đẹppppp` → `đẹp`, emoji → `emo_pos` / `emo_neg`. **Không tra teencode khi từ đứng sau một số** (`5 kg`, `500 k`).
-- [ ] **Test:** cụm từ → BIO → cụm từ phải ra **đúng như cũ**.
+- [x] **Test:** cụm từ → BIO → cụm từ phải ra **đúng như cũ**.
   - Ngày 3: thử trên `data/processed/preannotated_20.json` (gợi ý của Dũng), chưa cần chờ pilot.
   - Ngày 6: chạy lại trên 4 file export pilot.
   - In số câu khớp 100%, liệt kê câu lệch.
@@ -299,9 +309,9 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   - bỏ 12 khoá không xuất hiện lần nào (`k0`, `dzậy`, `jz`, `ghang`, `vchuyen`, `authentic`, `dthoai`, `cluong`, `oge`, `thôy`, `lmj`, `camon`);
   - cân nhắc bỏ `hông` ("bên hông").
 - [ ] **Chạy lại notebook 00** trên Kaggle (*Run All*) để output khớp code đã sửa, rồi commit.
-- [ ] **Gán pilot 100 câu.**
+- [x] **Gán pilot 100 câu** (ngày 4–5), export `w2_D_pilot.json` lên Drive `exports/w2/`.
 
-**Xong khi:** `tokenizer.py` đã merge, test khớp 100% trên export pilot; `teencode_dict.json` v1 đã merge.
+**Xong khi:** `tokenizer.py` đã merge; test trên export pilot khớp 100% (BIO, ViSoBERT), PhoBERT ghi số % để báo cáo; `teencode_dict.json` v1 đã merge.
 
 ---
 
