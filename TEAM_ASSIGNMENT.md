@@ -162,8 +162,8 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
 | Người | Kết quả cuối tuần | Trạng thái |
 |---|---|---|
 | **A** Giang | `cleaner.py`, `clean.csv` trên Drive, `02_eda.ipynb` | ✅ Xong |
-| **B** Phúc | Kết quả đồng thuận pilot, `guideline.md` v1 | 🟡 Đã có số đồng thuận, còn họp + guideline v1 |
-| **C** Dũng | Lexicon v2, ID pilot / test / val đóng băng trên git, file import tuần 3 trên Drive | 🟡 Còn file import tuần 3 (chờ guideline v1) |
+| **B** Phúc | Kết quả đồng thuận pilot, `guideline.md` v1 | 🟡 Có số đồng thuận + `guideline.md` v1 (Giang viết từ pilot); còn họp xác nhận |
+| **C** Dũng | Lexicon v2, ID pilot / test / val đóng băng trên git, file import tuần 3 trên Drive | ✅ Xong (lexicon v3 + file `w3_*` do Giang làm, chờ đưa lên Drive) |
 | **D** Hằng | `tokenizer.py` có test, `teencode_dict.json` v1 | ✅ Xong (còn chạy lại notebook 00) |
 
 #### A – Giang: Làm sạch dữ liệu (lớp 1) + EDA
@@ -218,7 +218,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   1. Đọc kết quả theo thứ tự `aspect_f1` → `opinion_f1` → `pair_f1` → `triplet_f1` để biết nhóm lệch ở bước nào.
   2. Chốt **6 câu hỏi mở** ở `guideline.md` §8.
   3. Xem ~15 câu lệch nhiều nhất và thống nhất đáp án.
-- [ ] **`labeling/guideline.md` v1** (PR `docs/phuc-guideline-v1`):
+- [x] **`labeling/guideline.md` v1** (Giang viết thẳng trên main để kịp tuần 3; luật §8 chọn theo cách đa số trong pilot, có ghi số người. **Buổi họp chỉ cần xác nhận**, luật nào nhóm muốn đổi thì sửa §8 trước khi gán test):
   - đổi §8 từ "câu hỏi mở" thành **luật đã chốt**;
   - sửa §7 và đáp án §9 cho khớp (các dòng "chờ câu hỏi mở");
   - thêm ví dụ thật lấy từ pilot;
@@ -267,7 +267,7 @@ Mỗi người **làm tiếp đúng mảng của mình ở tuần 1**:
   ```
   Đưa 4 file `w2_*_pilot.json` lên `Drive/tasks/w2/`.
 - [x] **Thêm `--ids` cho `preannotate.py`** (bôi gợi ý cho đúng danh sách ID thay vì lấy ngẫu nhiên `--n`).
-- [ ] **Ngày 7:** cập nhật lexicon theo luật mới của guideline v1, rồi tạo file import tuần 3:
+- [x] **Ngày 7:** cập nhật lexicon theo luật mới của guideline v1, rồi tạo file import tuần 3 (Giang làm: lexicon v3 + `preannotate.py` thêm tiền tố động từ sử dụng / "bị", bỏ khía cạnh không có ý kiến, ưu tiên nối khía cạnh đứng trước. So với đồng thuận pilot ≥ 3/4 người: F1 cụm từ 0,52 → 0,63, bộ ba 0,35 → 0,41):
   ```bash
   python3 labeling/preannotate.py --input data/processed/clean.csv --ids data/splits/test_ids.txt --out data/processed/test_preannotated.json
   python3 labeling/make_tasks.py --input data/processed/test_preannotated.json --phase w3 --quota A=120 B=180 C=150 D=150 --cross-n 45

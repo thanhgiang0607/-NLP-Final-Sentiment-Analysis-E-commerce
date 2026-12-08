@@ -43,10 +43,12 @@ tup = lambda ws: {tuple(canon(x) for x in w.split()) for w in ws}
 ASP, NOT = tup(L["aspect"]), tup(L["not_aspect"])
 OP = {tuple(canon(x) for x in w.split()): p for p in ("pos", "neg", "neu") for w in L["op_" + p]}
 NEG, BEF, AFT = tup(L["negation"]), tup(L["intensifier"]["before"]), tup(L["intensifier"]["after"])
+# guideline v1 §5.2: động từ sử dụng ("chạy êm", "mặc thoải mái") và "bị" ("bị mờ", chỉ với ý chê) nằm trong cụm ý kiến
+USE, BI = tup(L["prefix"]["usage"]), tup(L["prefix"]["neg_only"])
 FLIP = {"pos": "neg", "neg": "pos", "neu": "neu"}
 BREAK = {".", "!", "?", ";", "nhưng", "\n"}
 # Cụm dài nhất trong lexicon (vd "không có gì đặc biệt" = 5 từ), không ghi cứng
-MAXN = max(len(k) for lex in (ASP, NOT, OP, NEG, BEF, AFT) for k in lex)
+MAXN = max(len(k) for lex in (ASP, NOT, OP, NEG, BEF, AFT, USE, BI) for k in lex)
 
 
 def match(low, i, lex):
@@ -57,14 +59,18 @@ def match(low, i, lex):
 
 
 def opinion(low, i):
+    """Cụm ý kiến bắt đầu ở từ i: [động từ sử dụng] [phủ định] [bị] [mức độ] ý kiến [mức độ sau]."""
     best = (0, 0, 0, 0)
-    for neg in {0, match(low, i, NEG)}:
-        for bef in {0, match(low, i + neg, BEF)}:
-            j = i + neg + bef
-            n = match(low, j, OP)
-            if n:
-                k = j + n + match(low, j + n, AFT)
-                best = max(best, (k - i, n, neg, j))
+    for use in {0, match(low, i, USE)}:
+        for neg in {0, match(low, i + use, NEG)}:
+            for bi in {0, match(low, i + use + neg, BI)}:
+                for bef in {0, match(low, i + use + neg + bi, BEF)}:
+                    j = i + use + neg + bi + bef
+                    n = match(low, j, OP)
+                    if not n or (bi and OP[tuple(low[j:j + n])] != "neg"):
+                        continue
+                    k = j + n + match(low, j + n, AFT)
+                    best = max(best, (k - i, n, neg, j))
     return best
 
 
@@ -88,15 +94,22 @@ def annotate(text):
             i += 1
     gaps = ["\n" if t and "\n" in text[toks[t - 1][1]:toks[t][0]] else "" for t in range(len(toks))]
     clause = [sum(w in BREAK for w in low[:t]) + sum(g in BREAK for g in gaps[:t + 1]) for t in range(len(low))]
-    spans = [Span(toks[a][0], toks[b - 1][1], lab, text[toks[a][0]:toks[b - 1][1]]) for a, b, lab in found]
     pairs = []
     for o, (a, _, lab) in enumerate(found):
         if lab == "ASPECT":
             continue
-        cand = [(abs(x - a), s) for s, (x, _, l) in enumerate(found) if l == "ASPECT" and clause[x] == clause[a]]
+        # ưu tiên khía cạnh đứng TRƯỚC ý kiến ("Đóng gói kỹ hàng" → đóng gói–kỹ), rồi mới tới gần nhất
+        cand = [(x > a, abs(x - a), s) for s, (x, _, l) in enumerate(found) if l == "ASPECT" and clause[x] == clause[a]]
         if cand:
-            pairs.append((min(cand)[1], o))
-    return spans, pairs
+            pairs.append((min(cand)[2], o))
+    # Bỏ khía cạnh không nối với ý kiến nào ("Tks shop", "đánh giá", "mua thêm màu"):
+    # guideline chỉ bôi khía cạnh khi có ý kiến về nó, gợi ý thừa làm người gán mất công xoá.
+    linked = {s for s, _ in pairs}
+    keep = [x for x, (_, _, lab) in enumerate(found) if lab != "ASPECT" or x in linked]
+    new_id = {old: new for new, old in enumerate(keep)}
+    spans = [Span(toks[a][0], toks[b - 1][1], lab, text[toks[a][0]:toks[b - 1][1]])
+             for a, b, lab in (found[x] for x in keep)]
+    return spans, [(new_id[s], new_id[o]) for s, o in pairs]
 
 
 def main():
