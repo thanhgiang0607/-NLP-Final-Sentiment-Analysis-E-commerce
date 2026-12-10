@@ -107,6 +107,7 @@ Cụm ý kiến = **phần lõi** + các từ đi liền sau đây (nếu có), 
 | **Phủ định** | Từ phủ định nằm **trong** cụm ý kiến | `không đảm bảo hàng mới` [thật] |
 | **Ý kiến về Tiki / sàn / giao hàng / đổi trả** | Bôi bình thường như ý kiến về sản phẩm | `hệ thống hay bị đơ`; *"Tiki exchange là hình thức ***"* (19547415) → bôi, không phải spam [thật] |
 | **Spam** | Tích ô Spam, không bôi | Quảng cáo, mời chào (*"AE qua nhóm mình săn sale…"*, 20223857), **kể cả khi có lẫn ý kiến thật** (20172079, 4/4 người). Câu viết cho đủ chữ để lấy xu, không có nội dung (*"đánh giá vui để được xu"*, 13085120) [thật] (§8 câu 4) |
+| **Review viết bằng tiếng nước ngoài** | Tích ô Spam, không bôi (mô hình chỉ học tiếng Việt). Tiếng Việt **không dấu** vẫn gán bình thường | *"These jeans are very comfortable…"* (3372001) [thật] |
 | **Tên người** | Đã được ẩn thành `<NAME>`, không bôi. Thấy tên thật chưa bị ẩn thì ghi `review_id` báo Giang | `<NAME>` [thật] |
 | **Lỗi gõ, viết tắt, không dấu** | Bôi nguyên văn | `phù hopjwj nh cầu`, `can than`, `giao hang` [thật] |
 
