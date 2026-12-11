@@ -53,6 +53,10 @@ _TEN_NAME = re.compile(
     rf"((?:[Ss]hipp?er|[Nn]hân viên(?:[ ]+[{_LO}]+){{0,2}}|[Bb]ạn|[Aa]nh|[Cc]hị|[Ee]m|[Mm]ình|[Tt]ôi|[Tt]ớ)"
     rf"[ ]+tên(?:[ ]+là)?[ ]+|[Tt]ên[ ]+(?:mình|em|tôi|tớ)[ ]+là[ ]+)({_NAMES(1, 4)}){_END}"
 )
+#   "Mình là Ngọc Nam 🤗": chỉ che ở đầu câu ("xe mình là Vios" giữ nguyên) và khi sau tên không còn chữ thường ("Mình là Sinh viên…" giữ nguyên)
+_LA_NAME = re.compile(
+    rf"(?:(?<=^)|(?<=[.!?…\n])|(?<=[.!?…,\n] ))((?:[Mm]ình|[Tt]ôi|[Ee]m|[Tt]ớ)[ ]+là[ ]+)({_NAMES(1, 4)}){_END}(?![ ]*[{_LO}\d])"
+)
 #   "shiper Trương Anh Tuấn" (≥ 2 từ viết hoa, để không che "ship Now", "shipper Tiki")
 _SHIPPER_NAME = re.compile(rf"((?:[Ss]hipp?er)[ ]+)({_NAMES(2, 4)}){_END}")
 #   "bạn Phương Huyền", "chị Hạ Linh", "Chị Phụng." (không dùng em/chú/bác: hay là sản phẩm, tác giả)
@@ -77,7 +81,7 @@ def _mask_name(m):
 def mask_pii(text):
     text = _EMAIL.sub("<EMAIL>", text)
     text = _PHONE.sub("<PHONE>", text)
-    for pat in (_TEN_NAME, _SHIPPER_NAME, _KIN_NAME):
+    for pat in (_TEN_NAME, _LA_NAME, _SHIPPER_NAME, _KIN_NAME):
         text = pat.sub(_mask_name, text)
     text = _CAPS_SIGN.sub("<NAME>", text)
     return text
