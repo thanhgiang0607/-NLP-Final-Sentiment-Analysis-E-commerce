@@ -1,0 +1,11 @@
+﻿nguoi,review_id,luat,thay_doi
+A,15416824,R2,khía cạnh 'shop giao' → 'giao'
+A,12641557,R4,'đẹp' → 'đẹp lắm'
+A,7145467,R1,"(Chạy, ổn định) → (∅, ổn định)"
+A,12769686,R4,'thích' → 'thích lắm'
+C,2602217,R4,'hài lòng' → 'khá là hài lòng'
+D,10825987,R3,'cũng được' → 'được'
+D,18905032,R1,"(sử dụng, hơi nóng) → (∅, hơi nóng)"
+D,18737406,R6,bỏ khía cạnh không có ý kiến: 'giá'
+D,19571926,R1,"(đeo, đau tai) → (∅, đau tai)"
+A,681365,QĐ,bỏ Spam; thêm (∅, bị lỗi tam giác vàng, Tiêu cực) – kể sự việc ngụ ý chê, không phải quảng cáo
