@@ -118,7 +118,7 @@ def write_bio(path: Path, rows: list[dict]) -> int:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description="Export Label Studio (*_chinh.json) → data/labeled/aste_*.jsonl + bio_*.txt")
     ap.add_argument("--exports", nargs="+", required=True, type=Path, help="các thư mục export (mỗi thư mục 1 đợt)")
     ap.add_argument("--splits", type=Path, default=ROOT / "data" / "splits")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "labeled")

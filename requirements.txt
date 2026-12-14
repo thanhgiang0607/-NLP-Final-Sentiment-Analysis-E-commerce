@@ -1,0 +1,28 @@
+# Cài: python3 -m pip install -r requirements.txt   (đã thử trên Python 3.14)
+
+# Dữ liệu, crawl, EDA (src/crawler, cleaner.py, notebooks/02)
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
+matplotlib>=3.7
+seaborn>=0.13
+wordcloud>=1.9
+underthesea>=6.8
+
+# Gán nhãn (labeling/agreement.py: cohen_kappa_score; active_learning.py: CRF + Logistic Regression)
+scikit-learn>=1.3
+python-crfsuite>=0.9.10
+
+# Tách từ / tokenizer cho PhoBERT, ViSoBERT (src/preprocessing/tokenizer.py)
+pyvi>=0.1.1
+transformers>=4.40
+sentencepiece>=0.2
+
+# Web app (app/)
+streamlit>=1.30
+
+# Thêm khi tới phần mô hình (tuần 6–7), bỏ dấu # khi file tương ứng có code:
+# torch>=2.2              # BiLSTM-CRF, ViSoBERT/PhoBERT (Kaggle/Colab đã cài sẵn)
+# sklearn-crfsuite>=0.5   # src/models/crf_tagger.py
+# shap>=0.45              # src/explain/lime_shap.py
+# lime>=0.2               # src/explain/lime_shap.py
