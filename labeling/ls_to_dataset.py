@@ -16,7 +16,11 @@ from tokenizer import bio_to_spans  # noqa: E402
 
 FILE_RE = re.compile(r"^(?P<phase>.+)_(?P<person>[A-Za-z0-9]+)_chinh\.json$")
 SPLITS = ("train", "val", "test")
-GOLD_TEST = ROOT / "data" / "labeled" / "test_w3_gold.jsonl"
+# Tập đã đóng băng: nhãn phải khớp đúng file đáp án (xem data/labeled/DONG_BANG_*.md)
+FROZEN = {
+    "test": (ROOT / "data" / "labeled" / "test_w3_gold.jsonl", "exports/w3_final"),
+    "val": (ROOT / "data" / "labeled" / "val_w4_gold.jsonl", "exports/w4"),
+}
 
 
 def span_dict(s: Span | None) -> dict | None:
@@ -86,19 +90,20 @@ def load_main_labels(folders: list[Path]) -> tuple[list[dict], Counter]:
     return rows, skipped
 
 
-def check_frozen_test(test_rows: list[dict]) -> None:
-    if not GOLD_TEST.exists() or not test_rows:
+def check_frozen(split: str, rows: list[dict]) -> None:
+    gold_path, folder = FROZEN[split]
+    if not gold_path.exists() or not rows:
         return
     gold = {}
-    for line in GOLD_TEST.open(encoding="utf-8"):
+    for line in gold_path.open(encoding="utf-8"):
         r = json.loads(line)
         if not r["is_spam"]:
             gold[str(r["review_id"])] = {triplet_key(t) for t in r["triplets"]}
-    got = {r["review_id"]: {triplet_key(t) for t in r["triplets"]} for r in test_rows}
+    got = {r["review_id"]: {triplet_key(t) for t in r["triplets"]} for r in rows}
     bad = sorted(rid for rid in gold.keys() | got.keys() if gold.get(rid) != got.get(rid))
     if bad:
-        sys.exit(f"Tập test đã đóng băng nhưng {len(bad)} câu khác {GOLD_TEST.name} (vd {bad[:5]}). "
-                 "Dùng đúng thư mục exports/w3_final, không sửa nhãn test.")
+        sys.exit(f"Tập {split} đã đóng băng nhưng {len(bad)} câu khác {gold_path.name} (vd {bad[:5]}). "
+                 f"Dùng đúng thư mục {folder} (bản đã rà soát), không sửa nhãn {split}.")
 
 
 def write_bio(path: Path, rows: list[dict]) -> int:
@@ -130,7 +135,8 @@ def main() -> None:
         r["split"] = split_of.get(r["review_id"], "train")
 
     by_split = {s: [r for r in rows if r["split"] == s] for s in SPLITS}
-    check_frozen_test(by_split["test"])
+    for split in FROZEN:
+        check_frozen(split, by_split[split])
 
     args.out.mkdir(parents=True, exist_ok=True)
     keys = ["review_id", "content", "split", "batch", "labeled_by", "category", "rating", "spans", "triplets"]

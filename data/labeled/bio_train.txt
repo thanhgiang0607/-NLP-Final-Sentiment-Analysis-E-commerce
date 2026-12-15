@@ -1816,8 +1816,8 @@ rất	I-POS
 tốt	I-POS
 giá	B-ASP
 cả	I-ASP
-cũng	B-POS
-phải	I-POS
+cũng	O
+phải	B-POS
 chăng	I-POS
 mọi	O
 người	O
@@ -4977,8 +4977,8 @@ trợ	I-ASP
 ,	O
 dễ	B-POS
 dàng	I-POS
-cài	B-ASP
-đặt	I-ASP
+cài	I-POS
+đặt	I-POS
 .	O
 
 # review_id = 17420533
@@ -8770,8 +8770,8 @@ cảm	O
 giác	O
 nhẹ	B-POS
 nhàng	I-POS
-vô	O
-cùng	O
+vô	I-POS
+cùng	I-POS
 .	O
 Màu	B-ASP
 sắc	I-ASP
@@ -8811,8 +8811,8 @@ mụn	O
 # review_id = 17398668
 Phím	B-ASP
 bấm	I-ASP
-rất	O
-nhạy	B-POS
+rất	B-POS
+nhạy	I-POS
 và	O
 nhẹ	B-POS
 ,	O
@@ -9017,7 +9017,7 @@ chấm	O
 than	O
 
 # review_id = 19728727
-Hang	B-ASP
+Hang	O
 giao	O
 dung	B-POS
 mo	I-POS
@@ -13635,9 +13635,9 @@ tế	I-POS
 ,	O
 mặc	O
 vào	O
-thực	O
-sự	O
-rất	B-POS
+thực	B-POS
+sự	I-POS
+rất	I-POS
 hài	I-POS
 lòng	I-POS
 .	O
@@ -15881,9 +15881,9 @@ mục	O
 trị	O
 thâm	O
 nhưng	O
-thực	O
-sự	O
-hơi	B-NEG
+thực	B-NEG
+sự	I-NEG
+hơi	I-NEG
 thất	I-NEG
 vọng	I-NEG
 .	O
@@ -17060,11 +17060,11 @@ kiện	O
 .	O
 
 # review_id = 8235961
-bình	B-ASP
+bình	O
 đẹp	B-POS
 ,	O
-chất	B-ASP
-lượng	I-ASP
+chất	O
+lượng	O
 tốt	B-POS
 ,	O
 sản	B-ASP

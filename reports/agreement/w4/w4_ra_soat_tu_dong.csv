@@ -1,0 +1,28 @@
+﻿nguoi,review_id,luat,thay_doi
+A,2720148,R7,"bỏ mũi tên qua dấu chấm: mặt kính – Không thấy dấu hiệu nứt, vỡ gì"
+A,2720148,R6,bỏ khía cạnh không có ý kiến: 'mặt kính'
+A,16922484,R3,'cũng phải chăng' → 'phải chăng'
+A,16497302,R7,bỏ mũi tên qua dấu chấm: Shop – làm ăn không có uy tín
+A,5856532,R3,'cũng ok' → 'ok'
+A,13148634,R3,'cũng đẹp' → 'đẹp'
+A,2928894,R7,bỏ mũi tên qua dấu chấm: tiếng động phát ra – Vừa tai
+B,19701252,R1,"(cài đặt, dễ dàng) → (∅, dễ dàng cài đặt)"
+B,17244369,R4,'quá nhanh' → 'quá nhanh quá'
+B,16180108,R3,'cũng được' → 'được'
+B,2576664,R4,'nhẹ nhàng' → 'nhẹ nhàng vô cùng'
+B,17398668,R4,'nhạy' → 'rất nhạy'
+B,19728727,R6,bỏ khía cạnh không có ý kiến: 'Hang'
+B,12223379,R2,khía cạnh 'tiki trading' → 'trading'
+B,14530048,R4,'rất tốt' → 'Thật sự rất tốt'
+B,19046159,R1,"(lắp, hơi khó) → (∅, hơi khó lắp)"
+B,14229192,R1,"(lắp đặt, dễ) → (∅, dễ lắp đặt)"
+B,2495132,R4,'hay bị rớt' → 'rất hay bị rớt'
+C,10594572,R4,'tệ quá' → 'thật sự tệ quá'
+D,4248476,R4,'rất hài lòng' → 'thực sự rất hài lòng'
+D,4248476,R7,bỏ mũi tên qua dấu chấm: giao hàng – nhanh
+D,2421325,R3,'cũng được' → 'được'
+D,13654456,R4,'hơi thất vọng' → 'thực sự hơi thất vọng'
+D,8235961,R6,bỏ khía cạnh không có ý kiến: 'bình'
+D,8235961,R6,bỏ khía cạnh không có ý kiến: 'chất lượng'
+D,11730022,R1,"(cài đặt, dễ) → (∅, dễ cài đặt)"
+D,2422505,R3,'cũng đáng' → 'đáng'

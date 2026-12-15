@@ -524,10 +524,10 @@ bao	O
 ngòai	O
 thùng	O
 .	O
-Xứng	B-POS
-đáng	I-POS
-5	I-POS
-sao	I-POS
+Xứng	O
+đáng	O
+5	O
+sao	O
 
 # review_id = 19858037
 Tốt	B-POS
@@ -651,8 +651,8 @@ tem	O
 chăng	O
 ?	O
 Bề	O
-mặt	B-ASP
-kính	I-ASP
+mặt	O
+kính	O
 cũng	O
 bình	O
 thường	O
@@ -766,8 +766,8 @@ mình	O
 chưa	O
 thử	O
 .	O
-Nên	B-POS
-mua	I-POS
+Nên	O
+mua	O
 
 # review_id = 4662125
 Son	B-ASP
@@ -897,11 +897,11 @@ chính	B-POS
 gốc	I-POS
 .	O
 Mình	O
-sẽ	B-POS
-quay	I-POS
-lại	I-POS
-lần	I-POS
-nữa	I-POS
+sẽ	O
+quay	O
+lại	O
+lần	O
+nữa	O
 .	O
 Thanks	O
 shop	O
@@ -1375,8 +1375,8 @@ Mà	O
 nhìn	O
 chung	O
 thì	O
-cũng	B-POS
-ok	I-POS
+cũng	O
+ok	B-POS
 .	O
 
 # review_id = 20075859
@@ -1424,8 +1424,8 @@ hồ	O
 nói	O
 chung	O
 nhìn	O
-cũng	B-POS
-đẹp	I-POS
+cũng	O
+đẹp	B-POS
 ,	O
 nhưng	O
 không	O
@@ -2847,15 +2847,15 @@ lượng	I-ASP
 bảo	I-POS
 đảm	I-POS
 .	O
-Giao	B-ASP
+Giao	O
 và	O
-đóng	B-ASP
-hàng	I-ASP
+đóng	O
+hàng	O
 của	O
 Tiki	O
-chấm	B-POS
-6	I-POS
-sao	I-POS
+chấm	O
+6	O
+sao	O
 
 # review_id = 12969966
 tạ	O
@@ -4936,7 +4936,7 @@ lai	O
 ngày	O
 quá	B-POS
 nhanh	I-POS
-quá	O
+quá	I-POS
 nguy	O
 hiểm	O
 hàng	B-ASP
@@ -5203,8 +5203,8 @@ shop	O
 # review_id = 16180108
 chất	B-ASP
 lượng	I-ASP
-cũng	B-NEU
-được	I-NEU
+cũng	O
+được	B-NEU
 ,	O
 nhưng	O
 bên	O
@@ -5653,6 +5653,20 @@ lại	O
 nhanh	B-POS
 .	O
 
+# review_id = 5995261
+Mua	O
+cho	O
+con	O
+trai	O
+và	O
+đây	O
+là	O
+nhận	O
+xét	O
+của	O
+bạn	O
+ấy	O
+
 # review_id = 10697873
 đẹp	B-POS
 ,	O
@@ -5861,8 +5875,8 @@ kỳ	I-POS
 nhanh	I-POS
 .	O
 Mua	O
-tiki	B-ASP
-trading	I-ASP
+tiki	O
+trading	O
 luôn	O
 hài	B-POS
 lòng	I-POS
@@ -5984,9 +5998,9 @@ thời	I-POS
 trang	O
 
 # review_id = 14530048
-Thật	O
-sự	O
-rất	B-POS
+Thật	B-POS
+sự	I-POS
+rất	I-POS
 tốt	I-POS
 mng	O
 nhé	O
@@ -6162,7 +6176,7 @@ chắn	I-POS
 ,	O
 hơi	B-NEG
 khó	I-NEG
-lắp	B-ASP
+lắp	I-NEG
 vì	O
 lần	O
 đầu	O
@@ -6527,8 +6541,8 @@ tốt	B-POS
 đẹp	B-POS
 ,	O
 dễ	B-POS
-lắp	B-ASP
-đặt	I-ASP
+lắp	I-POS
+đặt	I-POS
 và	O
 cài	B-ASP
 đặt	I-ASP
@@ -6678,8 +6692,8 @@ bị	O
 lỗi	O
 không	O
 nhưng	O
-rất	O
-hay	B-NEG
+rất	B-NEG
+hay	I-NEG
 bị	I-NEG
 rớt	I-NEG
 mạng	B-ASP
@@ -7773,9 +7787,9 @@ không	B-NEG
 như	I-NEG
 quảng	I-NEG
 cáo	I-NEG
-thật	O
-sự	O
-tệ	B-NEG
+thật	B-NEG
+sự	I-NEG
+tệ	I-NEG
 quá	I-NEG
 không	O
 biết	O
@@ -8864,8 +8878,8 @@ phẩm	I-ASP
 ok	B-POS
 đóng	B-ASP
 gói	I-ASP
-cũng	B-NEU
-được	I-NEU
+cũng	O
+được	B-NEU
 .	O
 
 # review_id = 10449260
@@ -11256,8 +11270,8 @@ trong	I-POS
 hình	I-POS
 .	O
 dễ	B-POS
-cài	B-ASP
-đặt	I-ASP
+cài	I-POS
+đặt	I-POS
 .	O
 chất	B-ASP
 lượng	I-ASP
@@ -11319,6 +11333,6 @@ khác	O
 cơ	O
 mà	O
 250	O
-cũng	B-POS
-đáng	I-POS
+cũng	O
+đáng	B-POS
 
