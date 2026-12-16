@@ -1,0 +1,285 @@
+{
+ "lr": {
+  "threshold": 0.25,
+  "pair_gold_spans": {
+   "p": 0.9354,
+   "r": 0.9628,
+   "f1": 0.9489
+  },
+  "crf_end_to_end": {
+   "span": 0.7035,
+   "pair": 0.5819,
+   "triplet": 0.5731,
+   "  POS": 0.6441,
+   "  NEU": 0.4762,
+   "  NEG": 0.3792,
+   "  khía cạnh rõ": 0.5978,
+   "  khía cạnh ẩn": 0.5122,
+   "  0–2 từ": 0.6371,
+   "  3–5 từ": 0.4393,
+   "  ≥ 6 từ": 0.2059
+  },
+  "top_features": {
+   "noi": [
+    [
+     "nearest_before",
+     2.963
+    ],
+    [
+     "bw=về",
+     2.457
+    ],
+    [
+     "asp=quần vải thun",
+     1.619
+    ],
+    [
+     "bw=trắng",
+     1.553
+    ],
+    [
+     "op_first=ít",
+     1.469
+    ],
+    [
+     "bw=này",
+     1.451
+    ],
+    [
+     "bw=với",
+     1.376
+    ],
+    [
+     "bw=đặt",
+     1.362
+    ],
+    [
+     "op_first=kĩ",
+     1.358
+    ],
+    [
+     "op_first=co",
+     1.349
+    ]
+   ],
+   "khong_noi": [
+    [
+     "op_first=nhìn",
+     -1.615
+    ],
+    [
+     "bw=tốt",
+     -1.534
+    ],
+    [
+     "contrast",
+     -1.477
+    ],
+    [
+     "bw=mình",
+     -1.466
+    ],
+    [
+     "bw=nên",
+     -1.465
+    ],
+    [
+     "op_first=mặc",
+     -1.412
+    ],
+    [
+     "asp=giao",
+     -1.338
+    ],
+    [
+     "bw=thử",
+     -1.277
+    ],
+    [
+     "bw=,",
+     -1.224
+    ],
+    [
+     "bw=góc",
+     -1.205
+    ]
+   ]
+  },
+  "model": "pairer_lr.joblib"
+ },
+ "svm": {
+  "threshold": 0.4,
+  "pair_gold_spans": {
+   "p": 0.9314,
+   "r": 0.9628,
+   "f1": 0.9468
+  },
+  "crf_end_to_end": {
+   "span": 0.7035,
+   "pair": 0.581,
+   "triplet": 0.5722,
+   "  POS": 0.6429,
+   "  NEU": 0.4762,
+   "  NEG": 0.3792,
+   "  khía cạnh rõ": 0.5963,
+   "  khía cạnh ẩn": 0.5123,
+   "  0–2 từ": 0.6371,
+   "  3–5 từ": 0.4393,
+   "  ≥ 6 từ": 0.1944
+  },
+  "top_features": {
+   "noi": [
+    [
+     "nearest_before",
+     0.967
+    ],
+    [
+     "bw=về",
+     0.839
+    ],
+    [
+     "asp=quần vải thun",
+     0.565
+    ],
+    [
+     "bw=trắng",
+     0.507
+    ],
+    [
+     "bw=với",
+     0.498
+    ],
+    [
+     "op_first=ít",
+     0.482
+    ],
+    [
+     "op_first=đầy",
+     0.479
+    ],
+    [
+     "bw=này",
+     0.473
+    ],
+    [
+     "asp=mđt",
+     0.468
+    ],
+    [
+     "op_first=kĩ",
+     0.468
+    ]
+   ],
+   "khong_noi": [
+    [
+     "op_first=nhìn",
+     -0.569
+    ],
+    [
+     "bw=tốt",
+     -0.502
+    ],
+    [
+     "bw=thử",
+     -0.497
+    ],
+    [
+     "op_first=mặc",
+     -0.481
+    ],
+    [
+     "bw=mình",
+     -0.479
+    ],
+    [
+     "bw=nên",
+     -0.45
+    ],
+    [
+     "contrast",
+     -0.443
+    ],
+    [
+     "asp=chất",
+     -0.443
+    ],
+    [
+     "bw=góc",
+     -0.441
+    ],
+    [
+     "asp=tốc độ",
+     -0.429
+    ]
+   ]
+  },
+  "model": "pairer_svm.joblib"
+ },
+ "rf": {
+  "threshold": 0.4,
+  "pair_gold_spans": {
+   "p": 0.9319,
+   "r": 0.9561,
+   "f1": 0.9439
+  },
+  "crf_end_to_end": {
+   "span": 0.7033,
+   "pair": 0.5792,
+   "triplet": 0.5713,
+   "  POS": 0.6417,
+   "  NEU": 0.381,
+   "  NEG": 0.3826,
+   "  khía cạnh rõ": 0.5949,
+   "  khía cạnh ẩn": 0.5143,
+   "  0–2 từ": 0.6353,
+   "  3–5 từ": 0.4072,
+   "  ≥ 6 từ": 0.1724
+  },
+  "top_features": {
+   "noi": [
+    [
+     "nearest_before",
+     0.112
+    ],
+    [
+     "nearest",
+     0.099
+    ],
+    [
+     "bw=,",
+     0.082
+    ],
+    [
+     "comma",
+     0.071
+    ],
+    [
+     "gap_log",
+     0.069
+    ],
+    [
+     "gap",
+     0.062
+    ],
+    [
+     "dir_gap=A0",
+     0.061
+    ],
+    [
+     "adjacent",
+     0.053
+    ],
+    [
+     "op_between",
+     0.052
+    ],
+    [
+     "asp_between",
+     0.041
+    ]
+   ],
+   "khong_noi": []
+  },
+  "model": "pairer_rf.joblib"
+ }
+}
