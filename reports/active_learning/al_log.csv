@@ -1,0 +1,3 @@
+vong,ngay,so_cau_train,span_f1_val,triplet_f1_val,so_cau_chon,chon_khong_chac,chon_kho,chon_ngau_nhien,ti_le_1_3_sao
+vong1,2026-12-16,598,0.704,0.547,700,490,140,70,0.177
+vong2,2026-12-16,1298,0.707,0.563,700,490,140,70,0.200
