@@ -3,7 +3,7 @@
 Encoder (uitnlp/visobert) + 1 lớp Linear 9 nhãn BIO trên từng sub-token (token classification).
 Phần căn nhãn đã có sẵn trong src/preprocessing/tokenizer.py (align_visobert, visobert_to_tags, bio_to_spans).
 
-Train trên data/labeled/aste_train.jsonl, đo trên aste_val.jsonl (KHÔNG đụng aste_test.jsonl, đã đóng băng):
+Train trên aste_train.jsonl + aste_train_llm.jsonl (1.298 câu; --human-only: 598 câu), đo trên aste_val.jsonl (KHÔNG đụng aste_test.jsonl, đã đóng băng):
     python3 src/models/transformer_tagger.py train
     python3 src/models/transformer_tagger.py train --epochs 12 --lr 3e-5 --batch-size 16 --seed 42
     python3 src/models/transformer_tagger.py eval  --model-dir models/visobert_tagger      # đo lại trên val
@@ -144,7 +144,8 @@ def train(args) -> None:
     model = AutoModelForTokenClassification.from_pretrained(
         args.model_name, num_labels=len(LABELS), id2label=ID2LABEL, label2id=LABEL2ID).to(dev)
 
-    train_recs = load_jsonl(DATA / "aste_train.jsonl")
+    train_files = [DATA / "aste_train.jsonl"] if args.human_only else [DATA / "aste_train.jsonl", DATA / "aste_train_llm.jsonl"]
+    train_recs = [r for f in train_files for r in load_jsonl(f)]
     val_recs = load_jsonl(DATA / "aste_val.jsonl")
     print(f"train {len(train_recs)} câu | val {len(val_recs)} câu")
     train_enc = encode(train_recs, tok)
@@ -210,6 +211,7 @@ def main() -> None:
     t.add_argument("--lr", type=float, default=3e-5)
     t.add_argument("--batch-size", type=int, default=16)
     t.add_argument("--seed", type=int, default=42)
+    t.add_argument("--human-only", action="store_true", help="chỉ dùng 598 câu người gán (mặc định: + 700 câu LLM = 1.298)")
     e = sub.add_parser("eval", help="đo lại trên aste_val.jsonl bằng mô hình đã lưu")
     e.add_argument("--model-dir", default=str(OUT_MODEL))
     args = ap.parse_args()
