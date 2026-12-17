@@ -40,7 +40,7 @@
 | Dữ liệu tiếng Việt | Crawl & scrape review từ Tiki qua API JSON nội bộ | §3 |
 | IRE: *luật hoặc gán nhãn rồi đưa về học có giám sát* | Làm **cả hai**: baseline luật (mẫu từ loại + từ điển) và các mô hình học có giám sát | §7 |
 | ≥ 3 mô hình ML truyền thống | **CRF** (tìm cụm từ) + **Logistic Regression, Linear SVM, Random Forest** (nối khía cạnh – ý kiến) | §7.2 |
-| ≥ 1 mô hình Deep Learning | **ViSoBERT & PhoBERT** (tìm cụm từ + nối quan hệ) + **BiLSTM-CRF** | §7.3 |
+| ≥ 1 mô hình Deep Learning | **ViSoBERT** (tìm cụm từ + nối quan hệ) + **BiLSTM-CRF** (PhoBERT đã bỏ, §7.3) | §7.3 |
 | Quy trình data science đầy đủ | Crawl & scrape → EDA → Tiền xử lý → Gán nhãn → Huấn luyện → Đánh giá → Ứng dụng | §3–§9 |
 | Ứng dụng đơn giản | Web app Streamlit: bôi màu ý kiến, bảng bộ ba, giải thích, dashboard sản phẩm | §9 |
 | *(Bổ sung)* Gom nhóm & đặt tên chủ đề | Phân cụm các cụm khía cạnh đã trích xuất ("vải", "chất vải", "chất liệu" → chủ đề *Chất liệu*) | §7.5 |
@@ -487,6 +487,8 @@ Bình luận
 **Các tổ hợp được báo cáo:** Luật · CRF + LR · CRF + SVM · CRF + RF. Tinh chỉnh bằng `GridSearchCV` / `Optuna` (CRF: `c1`, `c2`), metric chọn mô hình: **Triplet F1 trên val**.
 
 ### 7.3. Deep Learning (≥ 1 mô hình)
+
+> **Cập nhật 16/12:** nhóm thống nhất **bỏ PhoBERT** (không bắt buộc, tốn GPU khi ViSoBERT chưa xong, ít giá trị thêm). Học sâu chỉ còn **BiLSTM-CRF** và **ViSoBERT** (tagger + pair); PhoBERT ghi vào hạn chế / hướng phát triển. Các chỗ nhắc PhoBERT bên dưới giữ lại để tham khảo.
 
 **Hai encoder pre-trained được so sánh trực tiếp:**
 
