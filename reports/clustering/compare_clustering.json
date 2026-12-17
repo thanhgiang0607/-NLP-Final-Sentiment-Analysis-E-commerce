@@ -1,0 +1,20 @@
+[
+ {
+  "embed": "tfidf",
+  "k": 100,
+  "ari": 0.273,
+  "silhouette": 0.204
+ },
+ {
+  "embed": "visobert",
+  "k": 90,
+  "ari": 0.15,
+  "silhouette": 0.12
+ },
+ {
+  "embed": "visobert-ctx",
+  "k": 100,
+  "ari": 0.257,
+  "silhouette": 0.131
+ }
+]
