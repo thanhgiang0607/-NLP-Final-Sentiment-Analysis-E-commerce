@@ -33,6 +33,7 @@ from src.models.common import (  # noqa: E402
     DATA, MODELS, REPORTS, TRAIN_FILES, VAL_FILE, candidate_pairs, gold_links, gold_spans, link_key, load_jsonl,
 )
 from ls_common import Span  # noqa: E402
+from src.preprocessing.tokenizer import load_visobert_tokenizer  # noqa: E402
 
 MODEL_NAME = "uitnlp/visobert"
 OUT_MODEL = MODELS / "visobert_pair"
@@ -72,7 +73,7 @@ class TransformerPairer:
     def load(cls, model_dir: str | Path = OUT_MODEL) -> "TransformerPairer":
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         model_dir = Path(model_dir)
-        tok = AutoTokenizer.from_pretrained(str(model_dir))
+        tok = load_visobert_tokenizer(model_dir)
         model = AutoModelForSequenceClassification.from_pretrained(str(model_dir))
         cfg = json.loads((model_dir / "pair_config.json").read_text()) if (model_dir / "pair_config.json").exists() else {}
         dev = _device()
@@ -112,7 +113,7 @@ def train(args) -> None:
     pos = sum(y for _, y in examples)
     print(f"Train: {len(train_rows)} câu → {len(examples)} cặp ({pos} nối) · Val: {len(val_rows)} câu")
 
-    tok = AutoTokenizer.from_pretrained(args.model_name)
+    tok = load_visobert_tokenizer(args.model_name)
     tok.add_special_tokens({"additional_special_tokens": MARKERS})
     model = AutoModelForSequenceClassification.from_pretrained(args.model_name, num_labels=2)
     model.resize_token_embeddings(len(tok))
