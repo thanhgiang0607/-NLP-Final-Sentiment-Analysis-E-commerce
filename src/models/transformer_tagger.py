@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "labeling"))
 from ls_common import Span
 from src.preprocessing.tokenizer import (
-    ID2LABEL, IGNORE, LABEL2ID, LABELS, align_visobert, bio_to_spans, visobert_to_tags,
+    ID2LABEL, IGNORE, LABEL2ID, LABELS, align_visobert, bio_to_spans, load_visobert_tokenizer, visobert_to_tags,
 )
 
 MODEL_NAME = "uitnlp/visobert"
@@ -100,7 +100,7 @@ def _device():
 
 def load_tagger(model_dir: str | Path = OUT_MODEL):
     from transformers import AutoModelForTokenClassification, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(str(model_dir))
+    tok = load_visobert_tokenizer(model_dir)
     model = AutoModelForTokenClassification.from_pretrained(str(model_dir))
     dev = _device()
     return tok, model.to(dev).eval(), dev
@@ -140,7 +140,7 @@ def train(args) -> None:
     dev = _device()
     print(f"thiết bị: {dev} | mô hình: {args.model_name}")
 
-    tok = AutoTokenizer.from_pretrained(args.model_name)
+    tok = load_visobert_tokenizer(args.model_name)
     model = AutoModelForTokenClassification.from_pretrained(
         args.model_name, num_labels=len(LABELS), id2label=ID2LABEL, label2id=LABEL2ID).to(dev)
 

@@ -1,0 +1,13 @@
+{
+ "bo_noi": "lr",
+ "k": 2,
+ "so_cap_ung_vien": 967,
+ "so_cap_do": 192,
+ "giam_logodds_top_k_tb": 0.413,
+ "giam_logodds_ngau_nhien_tb": -0.201,
+ "ty_le_top_k_giam_nhieu_hon": 0.703,
+ "ty_le_bang_nhau": 0.297,
+ "ty_le_ngau_nhien_giam_nhieu_hon": 0.0,
+ "giam_logodds_top_k_trung_vi": 0.216,
+ "giam_logodds_ngau_nhien_trung_vi": 0.0
+}

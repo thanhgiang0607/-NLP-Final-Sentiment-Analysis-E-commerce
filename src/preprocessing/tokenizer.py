@@ -73,6 +73,48 @@ def bio_to_spans(text: str, tags: list[str]) -> list[Span]:
 
 # ---------- 2. ViSoBERT (fast tokenizer, có offset) ----------
 
+# ---------- 2a. Sửa tokenizer ViSoBERT trên transformers >= 5 ----------
+
+def fix_visobert_tokenizer(tok):
+    """ViSoBERT dùng sentencepiece kiểu BPE, nhưng transformers >= 5 dựng lại nó như Unigram nên cắt vụn
+    âm tiết: "tốt" → ▁t + ốt, "hàng" → ▁h + àng (dù ▁tốt, ▁hàng có sẵn trong từ điển). Hàm này thay
+    model của tokenizer bằng BPE đúng: thứ tự gộp (merge) lấy theo id trong từ điển (id tăng dần đúng thứ tự
+    của sentencepiece). Đã kiểm tra: khớp sentencepiece gốc 1.689/1.694 câu train + val.
+    Không làm gì nếu tokenizer đã đúng (transformers 4.x hoặc đã sửa), nên gọi bao nhiêu lần cũng được.
+    """
+    if tok.tokenize("tốt hàng") == ["▁tốt", "▁hàng"]:
+        return tok
+    from tokenizers import models
+    vocab = tok.get_vocab()
+    skip = set(tok.get_added_vocab()) | set(tok.all_special_tokens)
+    merges = []
+    for w, r in vocab.items():
+        if w in skip:
+            continue
+        for i in range(1, len(w)):
+            a, b = w[:i], w[i:]
+            if a in vocab and b in vocab and a not in skip and b not in skip:
+                merges.append((r, vocab[a], vocab[b], a, b))
+    merges = [(a, b) for *_, a, b in sorted(merges)]
+    tok.backend_tokenizer.model = models.BPE(vocab=vocab, merges=merges, unk_token=tok.unk_token, fuse_unk=True)
+    assert tok.tokenize("tốt hàng") == ["▁tốt", "▁hàng"], "sửa tokenizer ViSoBERT không thành công"
+    return tok
+
+
+def load_visobert_tokenizer(name_or_dir):
+    """Dùng hàm này thay cho AutoTokenizer với ViSoBERT.
+    - Tên trên Hugging Face ("uitnlp/visobert"): AutoTokenizer rồi sửa.
+    - Thư mục mô hình đã lưu: đọc thẳng tokenizer.json (AutoTokenizer của transformers 5 không mở lại được
+      tokenizer BPE đã sửa), rồi sửa nếu là mô hình cũ lưu tokenizer lỗi.
+    """
+    from transformers import AutoTokenizer, PreTrainedTokenizerFast
+    if (Path(name_or_dir) / "tokenizer.json").exists():
+        tok = PreTrainedTokenizerFast.from_pretrained(str(name_or_dir))
+    else:
+        tok = AutoTokenizer.from_pretrained(str(name_or_dir))
+    return fix_visobert_tokenizer(tok)
+
+
 def align_visobert(text: str, spans: list[Span] | None, tok, max_length: int = 256) -> dict:
     """Mã hoá câu cho ViSoBERT. Nhãn của từ gán cho sub-token ĐẦU của từ đó,
     các sub-token còn lại và <s>, </s> = -100. spans=None khi chỉ dự đoán (không có nhãn).
@@ -268,6 +310,8 @@ def run_test(paths: list[Path], model: str | None) -> None:
         from transformers import AutoTokenizer
         name = {"visobert": "uitnlp/visobert", "phobert": "vinai/phobert-base-v2"}[model]
         tok = AutoTokenizer.from_pretrained(name)
+        if model == "visobert":
+            tok = fix_visobert_tokenizer(tok)
 
     total, ok, bad = 0, 0, []
     for path in paths:

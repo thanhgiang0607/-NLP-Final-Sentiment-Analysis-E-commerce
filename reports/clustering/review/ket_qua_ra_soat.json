@@ -1,0 +1,32 @@
+{
+ "so_cum": 220,
+ "so_lan_nhac": 3314,
+ "dung": {
+  "cum": 181,
+  "ty_le_cum": 0.8227,
+  "lan_nhac": 3160,
+  "ty_le_lan_nhac": 0.9535
+ },
+ "sai_chu_de": {
+  "cum": 22,
+  "lan_nhac": 95
+ },
+ "chua_phu_roi_vao_Khac": {
+  "cum": 13,
+  "lan_nhac": 36
+ },
+ "da_nghia_can_ngu_canh": {
+  "cum": 4,
+  "lan_nhac": 23,
+  "danh_sach": [
+   "bên ngoài",
+   "da",
+   "in",
+   "trang"
+  ]
+ },
+ "tham_chieu": {
+  "so_cum": 116,
+  "dong_y": 111
+ }
+}
