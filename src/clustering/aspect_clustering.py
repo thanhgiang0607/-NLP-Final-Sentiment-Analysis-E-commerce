@@ -5,8 +5,10 @@ Cụm khía cạnh là văn bản tự do ("vải", "chất vải", "chất li�
 
 Cách làm cuối cùng: LUẬT TỪ KHOÁ có thứ tự (TOPIC_RULES) → 14 chủ đề cố định + "khác".
 Vì sao không phân cụm tự động: lệnh `compare` so phân cụm Agglomerative (TF-IDF ký tự / ViSoBERT) với
-chủ đề tham chiếu gán tay cho 116 cụm phổ biến (reports/clustering/ref_topics.json); ARI tốt nhất chỉ ~0,28
-(TF-IDF gom theo mặt chữ: "giá"–"giày"; ViSoBERT không tốt hơn) → không đủ tin cậy cho thống kê.
+chủ đề tham chiếu của 116 cụm phổ biến (reports/clustering/ref_topics.json; LLM đề xuất, nhóm rà lại).
+Trên train + val, sau rà tay (19/12): TF-IDF ARI 0,267 (gom theo mặt chữ: "giá"–"giày"), ViSoBERT cụm đứng
+riêng 0,079, ViSoBERT theo ngữ cảnh 0,478 — dù đã chọn k tốt nhất theo chính tham chiếu; luật từ khoá đạt 0,494 mà
+không cần chọn k, chủ đề có tên sẵn và ổn định khi thêm dữ liệu → dùng luật.
 
     python3 src/clustering/aspect_clustering.py summary                  # dữ liệu đã gán: độ phủ, khen/chê theo chủ đề
     python3 src/clustering/aspect_clustering.py summary --source pool --n 3000   # bình luận chưa gán, bộ ba do mô hình trích
@@ -37,7 +39,8 @@ from ls_common import words  # noqa: E402
 TOPIC_PATH = MODELS / "aspect_topics.json"
 OUT_DIR = REPORTS / "clustering"
 REF_PATH = OUT_DIR / "ref_topics.json"
-LABELED = [DATA / f for f in ("aste_train.jsonl", "aste_train_llm.jsonl", "aste_val.jsonl", "aste_test.jsonl")]
+# KHÔNG dùng aste_test.jsonl: luật, độ phủ và thí nghiệm ARI chỉ xây / đo trên train + val (test chỉ dùng một lần)
+LABELED = [DATA / f for f in ("aste_train.jsonl", "aste_train_llm.jsonl", "aste_val.jsonl")]
 CLEAN = Path(__file__).resolve().parents[2] / "data" / "processed" / "clean.csv"
 IMPLICIT = "Chung (khía cạnh ẩn)"
 OTHER = "Khác"
@@ -88,6 +91,19 @@ EXACT = {"máy in": "Sản phẩm (chung)", "bộ phát wifi": "Sản phẩm (ch
          "máy giặt": "Sản phẩm (chung)", "máy hút bụi": "Sản phẩm (chung)", "nồi cơm": "Sản phẩm (chung)",
          "nồi cơm điện": "Sản phẩm (chung)", "hộp cơm": "Sản phẩm (chung)", "ấm đun": "Sản phẩm (chung)",
          "ấm đun nước": "Sản phẩm (chung)", "quạt hút": "Sản phẩm (chung)", "kem chống nắng": "Sản phẩm (chung)"}
+# Sửa theo kết quả rà tay 220 cụm phổ biến (19/12, reports/clustering/review/). Cụm đa nghĩa cần ngữ cảnh
+# ("da", "in", "trang", "bên ngoài", "hình ảnh", "nhân viên") giữ nguyên: luật theo cụm không phân biệt được.
+_PART, _GEN, _FEAT, _SVC = "Chi tiết & hoàn thiện", "Sản phẩm (chung)", "Tính năng & hiệu năng", "Shop & dịch vụ"
+EXACT.update({
+    "chất": "Chất liệu", "lắp đặt": _SVC, "hướng dẫn sử dụng": _SVC, "hàng tặng": _SVC,
+    "nước": _FEAT, "giặt": _FEAT, "cơm": _FEAT, "bộ nhớ": _FEAT,
+    "phím": _PART, "phím bàn phím": _PART, "đèn led": _PART, "khay lẩu": _PART, "thân bình": _PART,
+    "lắp ráp": _PART, "chốt": _PART, "cán cầm": _PART,
+    "loa": _GEN, "camera": _GEN, "durex": _GEN, "hang": _GEN, "mđt": _GEN, "tả": _GEN, "kcn dạng mới": _GEN,
+    "viên nén": _GEN, "viên giặt": _GEN, "miếng lau nhà": _GEN, "miếng dán": _GEN, "quần vải thun": _GEN,
+    "áo thun": _GEN, "nếp": _GEN,
+    "bài học": "Sách: nội dung & bản in", "bao nhựa": "Đóng gói", "phí giao hàng": "Giá",
+})
 TOPICS = [t for t, _ in TOPIC_RULES] + [OTHER, IMPLICIT]
 
 
@@ -208,8 +224,9 @@ def _embed(phrases: list[str], kind: str) -> "np.ndarray":
         word = TfidfVectorizer(analyzer="word", token_pattern=r"\w+", sublinear_tf=True).fit_transform(phrases)
         return l2(hstack([char, 0.7 * word]).tocsr()).toarray()
     import torch
-    from transformers import AutoModel, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained("uitnlp/visobert")
+    from transformers import AutoModel
+    from src.preprocessing.tokenizer import load_visobert_tokenizer
+    tok = load_visobert_tokenizer("uitnlp/visobert")  # AutoTokenizer của transformers 5 cắt vụn âm tiết
     model = AutoModel.from_pretrained("uitnlp/visobert").eval()
     vecs = []
     with torch.no_grad():
@@ -263,6 +280,9 @@ def cmd_compare(a) -> None:
                 best = (k, ari, silhouette_score(X, lab, metric="cosine"))
         rows.append({"embed": kind, "k": best[0], "ari": round(best[1], 3), "silhouette": round(float(best[2]), 3)})
         print(f"  Agglomerative + {kind:13} ARI tốt nhất {best[1]:.3f} (k = {best[0]}, silhouette {best[2]:.3f})")
+    rule_ari = adjusted_rand_score(g, [rule_topic(phrases[i]) for i in idx])
+    rows.append({"embed": "luật từ khoá", "k": len({rule_topic(phrases[i]) for i in idx}), "ari": round(rule_ari, 3)})
+    print(f"  Luật từ khoá (không chọn k)    ARI {rule_ari:.3f}")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "compare_clustering.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     print(f"→ {OUT_DIR / 'compare_clustering.json'}")

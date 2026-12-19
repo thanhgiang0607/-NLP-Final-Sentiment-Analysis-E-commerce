@@ -1,17 +1,17 @@
 ﻿chu_de,tong,khen,trung_lap,che,y_kien_hay_gap
-Chung (khía cạnh ẩn),2106,1383,52,671,ổn [POS] ×63; rất hài lòng [POS] ×42; đẹp [POS] ×34; hài lòng [POS] ×21; rất thích [POS] ×21
-Sản phẩm (chung),1771,1400,14,357,đẹp [POS] ×141; tốt [POS] ×78; chính hãng [POS] ×50; ổn [POS] ×48; chất lượng [POS] ×38
-Giao hàng,759,650,1,108,nhanh [POS] ×318; rất nhanh [POS] ×44; siêu nhanh [POS] ×22; nhanh chóng [POS] ×20; nhiệt tình [POS] ×17
-Khác,557,312,6,239,tốt [POS] ×23; nhanh [POS] ×12; ổn [POS] ×10; không có [NEG] ×9; đẹp [POS] ×8
-Đóng gói,534,404,3,127,cẩn thận [POS] ×123; đẹp [POS] ×28; chắc chắn [POS] ×28; rất cẩn thận [POS] ×19; kỹ [POS] ×19
-Tính năng & hiệu năng,411,277,5,129,tốt [POS] ×38; ổn [POS] ×15; ổn định [POS] ×14; nhanh [POS] ×12; dễ dàng [POS] ×11
-Chi tiết & hoàn thiện,286,143,1,142,chắc chắn [POS] ×20; đẹp [POS] ×13; không có [NEG] ×7; tốt [POS] ×6; tiện lợi [POS] ×6
-Mẫu mã & màu sắc,255,206,5,44,đẹp [POS] ×62; ổn [POS] ×7; rất đẹp [POS] ×6; đơn giản [POS] ×6; chắc chắn [POS] ×6
-Chất liệu,238,186,5,47,mềm [POS] ×22; đẹp [POS] ×14; tốt [POS] ×14; mát [POS] ×13; mịn [POS] ×8
-Giá,233,209,5,19,rẻ [POS] ×40; tốt [POS] ×30; hợp lý [POS] ×18; ổn [POS] ×15; phù hợp [POS] ×10
-Chất lượng & độ bền,223,180,10,33,tốt [POS] ×59; ổn [POS] ×24; rất tốt [POS] ×7; tuyệt vời [POS] ×7; yên tâm [POS] ×3
-Shop & dịch vụ,180,105,0,75,nhiệt tình [POS] ×13; uy tín [POS] ×10; tốt [POS] ×8; rất nhiệt tình [POS] ×4; rất hài lòng [POS] ×4
-Mùi vị,81,53,2,26,thơm [POS] ×9; dễ chịu [POS] ×6; rất thơm [POS] ×3; dễ uống [POS] ×3; không thơm [NEG] ×2
-Sách: nội dung & bản in,79,51,1,27,đẹp [POS] ×6; tốt [POS] ×4; hay [POS] ×4; rất hay [POS] ×3; phù hợp [POS] ×2
-Kích cỡ,77,38,1,38,đẹp [POS] ×5; không đúng [NEG] ×4; vừa vặn [POS] ×3; không chuẩn [NEG] ×3; chuẩn [POS] ×3
-Hạn dùng & chính hãng,50,38,0,12,xa [POS] ×11; mới [POS] ×6; dài [POS] ×3; còn xa [POS] ×2; mới ổn [POS] ×1
+Chung (khía cạnh ẩn),1701,1118,45,538,ổn [POS] ×46; rất hài lòng [POS] ×30; đẹp [POS] ×21; hài lòng [POS] ×15; rất thích [POS] ×14
+Sản phẩm (chung),1394,1119,7,268,đẹp [POS] ×104; tốt [POS] ×60; chính hãng [POS] ×33; ổn [POS] ×33; chất lượng [POS] ×32
+Giao hàng,565,484,1,80,nhanh [POS] ×235; rất nhanh [POS] ×34; nhanh chóng [POS] ×17; siêu nhanh [POS] ×14; đúng hẹn [POS] ×13
+Đóng gói,414,307,2,105,cẩn thận [POS] ×92; đẹp [POS] ×20; chắc chắn [POS] ×19; rất cẩn thận [POS] ×13; kỹ [POS] ×13
+Khác,388,217,5,166,tốt [POS] ×17; nhanh [POS] ×10; ổn [POS] ×8; không có [NEG] ×8; chắc chắn [POS] ×5
+Tính năng & hiệu năng,328,220,5,103,tốt [POS] ×27; ổn [POS] ×14; ổn định [POS] ×11; dễ dàng [POS] ×9; lâu [POS] ×7
+Chi tiết & hoàn thiện,253,129,2,122,chắc chắn [POS] ×16; đẹp [POS] ×9; tốt [POS] ×5; không có [NEG] ×5; tiện lợi [POS] ×5
+Mẫu mã & màu sắc,206,162,3,41,đẹp [POS] ×48; chắc chắn [POS] ×6; ổn [POS] ×5; rất đẹp [POS] ×5; đúng [POS] ×4
+Chất liệu,176,139,4,33,mềm [POS] ×12; mát [POS] ×10; tốt [POS] ×9; mịn [POS] ×8; đẹp [POS] ×7
+Giá,165,149,4,12,rẻ [POS] ×31; tốt [POS] ×23; hợp lý [POS] ×10; phù hợp [POS] ×7; phải chăng [POS] ×7
+Chất lượng & độ bền,155,125,8,22,tốt [POS] ×47; ổn [POS] ×15; rất tốt [POS] ×6; tuyệt vời [POS] ×4; hài lòng [POS] ×3
+Shop & dịch vụ,147,82,0,65,nhiệt tình [POS] ×10; uy tín [POS] ×9; tốt [POS] ×5; không có [NEG] ×3; thất vọng [NEG] ×3
+Mùi vị,66,43,2,21,dễ chịu [POS] ×5; thơm [POS] ×5; dễ uống [POS] ×3; rất thơm [POS] ×2; ngon [POS] ×1
+Sách: nội dung & bản in,61,40,1,20,đẹp [POS] ×3; phù hợp [POS] ×3; hay [POS] ×3; rất hay [POS] ×2; tốt [POS] ×2
+Kích cỡ,58,28,1,29,không đúng [NEG] ×3; vừa vặn [POS] ×3; không chuẩn [NEG] ×3; hơi bé [NEG] ×2; thoải mái [POS] ×2
+Hạn dùng & chính hãng,39,29,0,10,xa [POS] ×6; mới [POS] ×5; dài [POS] ×2; mới ổn [POS] ×1; đầy đủ [POS] ×1
