@@ -1,0 +1,14 @@
+{
+ "bilstm_lr_598": {
+  "theta": 0.35,
+  "span_sau_ghep": 0.7124,
+  "triplet_f1": 0.5411
+ },
+ "visobert_visobert_598": {
+  "theta": 0.2,
+  "triplet_f1": 0.5641
+ },
+ "crf_lr_598": {
+  "triplet_f1": 0.5465
+ }
+}

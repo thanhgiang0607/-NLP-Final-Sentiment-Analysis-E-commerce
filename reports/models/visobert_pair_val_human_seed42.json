@@ -1,0 +1,40 @@
+{
+ "n_train": 598,
+ "n_pairs": 2679,
+ "seed": 42,
+ "lr": 2e-05,
+ "epochs": 5,
+ "threshold": 0.2,
+ "pair_gold_spans": {
+  "p": 0.9397,
+  "r": 0.9482,
+  "f1": 0.9439
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.6804,
+   "val_pair_f1_gold": 0.669
+  },
+  {
+   "epoch": 2,
+   "loss": 0.4457,
+   "val_pair_f1_gold": 0.9176
+  },
+  {
+   "epoch": 3,
+   "loss": 0.2287,
+   "val_pair_f1_gold": 0.9258
+  },
+  {
+   "epoch": 4,
+   "loss": 0.1498,
+   "val_pair_f1_gold": 0.9336
+  },
+  {
+   "epoch": 5,
+   "loss": 0.104,
+   "val_pair_f1_gold": 0.9392
+  }
+ ]
+}

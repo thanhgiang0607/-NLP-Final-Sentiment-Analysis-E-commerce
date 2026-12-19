@@ -1,0 +1,553 @@
+{
+ "mo_hinh": "ViSoBERT + ViSoBERT",
+ "so_binh_luan": 3000,
+ "nguon": "data/processed/clean.csv, bỏ mọi câu đã gán nhãn (train, train LLM, val, test), random_state = 42",
+ "so_bo_ba": 9900,
+ "do_phu_luat": 0.8717,
+ "chu_de": {
+  "Chung (khía cạnh ẩn)": {
+   "POS": 1923,
+   "NEU": 26,
+   "NEG": 1022,
+   "total": 2971,
+   "ti_le_che": 0.344,
+   "y_kien_hay_gap": [
+    [
+     "ổn",
+     "POS",
+     87
+    ],
+    [
+     "rất hài lòng",
+     "POS",
+     44
+    ],
+    [
+     "hài lòng",
+     "POS",
+     35
+    ],
+    [
+     "tốt",
+     "POS",
+     33
+    ],
+    [
+     "đẹp",
+     "POS",
+     33
+    ]
+   ]
+  },
+  "Sản phẩm (chung)": {
+   "POS": 1831,
+   "NEU": 9,
+   "NEG": 350,
+   "total": 2190,
+   "ti_le_che": 0.16,
+   "y_kien_hay_gap": [
+    [
+     "đẹp",
+     "POS",
+     155
+    ],
+    [
+     "tốt",
+     "POS",
+     114
+    ],
+    [
+     "chính hãng",
+     "POS",
+     80
+    ],
+    [
+     "ổn",
+     "POS",
+     64
+    ],
+    [
+     "chất lượng",
+     "POS",
+     57
+    ]
+   ]
+  },
+  "Giao hàng": {
+   "POS": 953,
+   "NEU": 0,
+   "NEG": 122,
+   "total": 1075,
+   "ti_le_che": 0.113,
+   "y_kien_hay_gap": [
+    [
+     "nhanh",
+     "POS",
+     474
+    ],
+    [
+     "rất nhanh",
+     "POS",
+     53
+    ],
+    [
+     "siêu nhanh",
+     "POS",
+     52
+    ],
+    [
+     "nhanh chóng",
+     "POS",
+     35
+    ],
+    [
+     "nhiệt tình",
+     "POS",
+     29
+    ]
+   ]
+  },
+  "Khác": {
+   "POS": 581,
+   "NEU": 3,
+   "NEG": 305,
+   "total": 889,
+   "ti_le_che": 0.343,
+   "y_kien_hay_gap": [
+    [
+     "tốt",
+     "POS",
+     40
+    ],
+    [
+     "ổn",
+     "POS",
+     22
+    ],
+    [
+     "đẹp",
+     "POS",
+     20
+    ],
+    [
+     "không có",
+     "NEG",
+     17
+    ],
+    [
+     "nhanh",
+     "POS",
+     8
+    ]
+   ]
+  },
+  "Đóng gói": {
+   "POS": 498,
+   "NEU": 1,
+   "NEG": 110,
+   "total": 609,
+   "ti_le_che": 0.181,
+   "y_kien_hay_gap": [
+    [
+     "cẩn thận",
+     "POS",
+     190
+    ],
+    [
+     "kỹ",
+     "POS",
+     33
+    ],
+    [
+     "đẹp",
+     "POS",
+     30
+    ],
+    [
+     "chắc chắn",
+     "POS",
+     27
+    ],
+    [
+     "rất cẩn thận",
+     "POS",
+     19
+    ]
+   ]
+  },
+  "Tính năng & hiệu năng": {
+   "POS": 322,
+   "NEU": 4,
+   "NEG": 97,
+   "total": 423,
+   "ti_le_che": 0.229,
+   "y_kien_hay_gap": [
+    [
+     "tốt",
+     "POS",
+     47
+    ],
+    [
+     "nhanh",
+     "POS",
+     24
+    ],
+    [
+     "rất tốt",
+     "POS",
+     14
+    ],
+    [
+     "ổn",
+     "POS",
+     12
+    ],
+    [
+     "ổn định",
+     "POS",
+     9
+    ]
+   ]
+  },
+  "Giá": {
+   "POS": 303,
+   "NEU": 5,
+   "NEG": 28,
+   "total": 336,
+   "ti_le_che": 0.083,
+   "y_kien_hay_gap": [
+    [
+     "rẻ",
+     "POS",
+     63
+    ],
+    [
+     "tốt",
+     "POS",
+     40
+    ],
+    [
+     "hợp lý",
+     "POS",
+     34
+    ],
+    [
+     "rẻ hơn",
+     "POS",
+     18
+    ],
+    [
+     "phải chăng",
+     "POS",
+     13
+    ]
+   ]
+  },
+  "Mẫu mã & màu sắc": {
+   "POS": 235,
+   "NEU": 2,
+   "NEG": 32,
+   "total": 269,
+   "ti_le_che": 0.119,
+   "y_kien_hay_gap": [
+    [
+     "đẹp",
+     "POS",
+     77
+    ],
+    [
+     "ổn",
+     "POS",
+     9
+    ],
+    [
+     "rất đẹp",
+     "POS",
+     6
+    ],
+    [
+     "xinh",
+     "POS",
+     6
+    ],
+    [
+     "chắc chắn",
+     "POS",
+     5
+    ]
+   ]
+  },
+  "Chất liệu": {
+   "POS": 213,
+   "NEU": 1,
+   "NEG": 31,
+   "total": 245,
+   "ti_le_che": 0.127,
+   "y_kien_hay_gap": [
+    [
+     "tốt",
+     "POS",
+     22
+    ],
+    [
+     "đẹp",
+     "POS",
+     19
+    ],
+    [
+     "mát",
+     "POS",
+     15
+    ],
+    [
+     "mềm",
+     "POS",
+     11
+    ],
+    [
+     "ổn",
+     "POS",
+     10
+    ]
+   ]
+  },
+  "Chi tiết & hoàn thiện": {
+   "POS": 119,
+   "NEU": 1,
+   "NEG": 109,
+   "total": 229,
+   "ti_le_che": 0.476,
+   "y_kien_hay_gap": [
+    [
+     "chắc chắn",
+     "POS",
+     18
+    ],
+    [
+     "đẹp",
+     "POS",
+     7
+    ],
+    [
+     "không có",
+     "NEG",
+     5
+    ],
+    [
+     "tốt",
+     "POS",
+     5
+    ],
+    [
+     "kỹ",
+     "POS",
+     3
+    ]
+   ]
+  },
+  "Chất lượng & độ bền": {
+   "POS": 200,
+   "NEU": 3,
+   "NEG": 16,
+   "total": 219,
+   "ti_le_che": 0.073,
+   "y_kien_hay_gap": [
+    [
+     "tốt",
+     "POS",
+     63
+    ],
+    [
+     "ổn",
+     "POS",
+     26
+    ],
+    [
+     "rất tốt",
+     "POS",
+     9
+    ],
+    [
+     "tuyệt vời",
+     "POS",
+     8
+    ],
+    [
+     "phù hợp",
+     "POS",
+     4
+    ]
+   ]
+  },
+  "Shop & dịch vụ": {
+   "POS": 100,
+   "NEU": 0,
+   "NEG": 59,
+   "total": 159,
+   "ti_le_che": 0.371,
+   "y_kien_hay_gap": [
+    [
+     "nhiệt tình",
+     "POS",
+     11
+    ],
+    [
+     "đầy đủ",
+     "POS",
+     7
+    ],
+    [
+     "không có",
+     "NEG",
+     6
+    ],
+    [
+     "tốt",
+     "POS",
+     6
+    ],
+    [
+     "uy tín",
+     "POS",
+     5
+    ]
+   ]
+  },
+  "Mùi vị": {
+   "POS": 63,
+   "NEU": 0,
+   "NEG": 22,
+   "total": 85,
+   "ti_le_che": 0.259,
+   "y_kien_hay_gap": [
+    [
+     "dễ chịu",
+     "POS",
+     6
+    ],
+    [
+     "thơm",
+     "POS",
+     4
+    ],
+    [
+     "đặc trưng",
+     "POS",
+     3
+    ],
+    [
+     "ổn",
+     "POS",
+     3
+    ],
+    [
+     "thơm nhẹ",
+     "POS",
+     3
+    ]
+   ]
+  },
+  "Sách: nội dung & bản in": {
+   "POS": 56,
+   "NEU": 0,
+   "NEG": 18,
+   "total": 74,
+   "ti_le_che": 0.243,
+   "y_kien_hay_gap": [
+    [
+     "hay",
+     "POS",
+     5
+    ],
+    [
+     "đẹp",
+     "POS",
+     3
+    ],
+    [
+     "khỏi nói",
+     "POS",
+     2
+    ],
+    [
+     "rất hay",
+     "POS",
+     2
+    ],
+    [
+     "khá hay",
+     "POS",
+     2
+    ]
+   ]
+  },
+  "Kích cỡ": {
+   "POS": 33,
+   "NEU": 0,
+   "NEG": 32,
+   "total": 65,
+   "ti_le_che": 0.492,
+   "y_kien_hay_gap": [
+    [
+     "hơi nhỏ",
+     "NEG",
+     5
+    ],
+    [
+     "ổn",
+     "POS",
+     4
+    ],
+    [
+     "nhỏ hơn",
+     "NEG",
+     3
+    ],
+    [
+     "nhỏ gọn",
+     "POS",
+     3
+    ],
+    [
+     "chuẩn",
+     "POS",
+     3
+    ]
+   ]
+  },
+  "Hạn dùng & chính hãng": {
+   "POS": 53,
+   "NEU": 0,
+   "NEG": 9,
+   "total": 62,
+   "ti_le_che": 0.145,
+   "y_kien_hay_gap": [
+    [
+     "mới",
+     "POS",
+     10
+    ],
+    [
+     "xa",
+     "POS",
+     7
+    ],
+    [
+     "còn dài",
+     "POS",
+     4
+    ],
+    [
+     "còn xa",
+     "POS",
+     4
+    ],
+    [
+     "đầy đủ",
+     "POS",
+     3
+    ]
+   ]
+  }
+ }
+}
