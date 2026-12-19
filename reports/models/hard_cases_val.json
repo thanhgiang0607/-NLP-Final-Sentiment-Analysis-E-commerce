@@ -1,0 +1,113 @@
+{
+ "tap": "validation",
+ "nhom": {
+  "phu_dinh": {
+   "Có phủ định": {
+    "so_cau": 165,
+    "so_bo_ba": 522,
+    "Luật": 0.3362,
+    "CRF + LR": 0.4868,
+    "BiLSTM-CRF + LR": 0.4846,
+    "ViSoBERT + ViSoBERT": 0.4882
+   },
+   "Không có phủ định": {
+    "so_cau": 231,
+    "so_bo_ba": 689,
+    "Luật": 0.5186,
+    "CRF + LR": 0.6388,
+    "BiLSTM-CRF + LR": 0.6539,
+    "ViSoBERT + ViSoBERT": 0.6719
+   }
+  },
+  "nhung": {
+   "Có “nhưng” / “tuy nhiên”": {
+    "so_cau": 83,
+    "so_bo_ba": 261,
+    "Luật": 0.3326,
+    "CRF + LR": 0.5347,
+    "BiLSTM-CRF + LR": 0.5294,
+    "ViSoBERT + ViSoBERT": 0.528
+   },
+   "Không có “nhưng” / “tuy nhiên”": {
+    "so_cau": 313,
+    "so_bo_ba": 950,
+    "Luật": 0.4717,
+    "CRF + LR": 0.5832,
+    "BiLSTM-CRF + LR": 0.5952,
+    "ViSoBERT + ViSoBERT": 0.609
+   }
+  },
+  "trung_lap": {
+   "Có ý kiến trung lập": {
+    "so_cau": 13,
+    "so_bo_ba": 50,
+    "Luật": 0.4348,
+    "CRF + LR": 0.6022,
+    "BiLSTM-CRF + LR": 0.617,
+    "ViSoBERT + ViSoBERT": 0.6408
+   },
+   "Không có ý kiến trung lập": {
+    "so_cau": 383,
+    "so_bo_ba": 1161,
+    "Luật": 0.4429,
+    "CRF + LR": 0.5718,
+    "BiLSTM-CRF + LR": 0.5799,
+    "ViSoBERT + ViSoBERT": 0.5891
+   }
+  },
+  "xa": {
+   "Có cặp cách xa > 5 từ": {
+    "so_cau": 29,
+    "so_bo_ba": 120,
+    "Luật": 0.215,
+    "CRF + LR": 0.3981,
+    "BiLSTM-CRF + LR": 0.422,
+    "ViSoBERT + ViSoBERT": 0.4194
+   },
+   "Không có cặp cách xa > 5 từ": {
+    "so_cau": 367,
+    "so_bo_ba": 1091,
+    "Luật": 0.4669,
+    "CRF + LR": 0.5914,
+    "BiLSTM-CRF + LR": 0.5983,
+    "ViSoBERT + ViSoBERT": 0.61
+   }
+  },
+  "teencode": {
+   "Có teencode": {
+    "so_cau": 142,
+    "so_bo_ba": 460,
+    "Luật": 0.3986,
+    "CRF + LR": 0.5627,
+    "BiLSTM-CRF + LR": 0.551,
+    "ViSoBERT + ViSoBERT": 0.5602
+   },
+   "Không có teencode": {
+    "so_cau": 254,
+    "so_bo_ba": 751,
+    "Luật": 0.4702,
+    "CRF + LR": 0.5793,
+    "BiLSTM-CRF + LR": 0.5997,
+    "ViSoBERT + ViSoBERT": 0.6096
+   }
+  },
+  "emoji": {
+   "Có emoji": {
+    "so_cau": 11,
+    "so_bo_ba": 37,
+    "Luật": 0.4348,
+    "CRF + LR": 0.5797,
+    "BiLSTM-CRF + LR": 0.5538,
+    "ViSoBERT + ViSoBERT": 0.6757
+   },
+   "Không có emoji": {
+    "so_cau": 385,
+    "so_bo_ba": 1174,
+    "Luật": 0.4428,
+    "CRF + LR": 0.5729,
+    "BiLSTM-CRF + LR": 0.5823,
+    "ViSoBERT + ViSoBERT": 0.5886
+   }
+  }
+ }
+}

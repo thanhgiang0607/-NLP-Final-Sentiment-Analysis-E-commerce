@@ -1,0 +1,114 @@
+{
+ "mo_hinh": "CRF + LR",
+ "tap_danh_gia": "validation",
+ "muc": [
+  {
+   "ti_le": 0.25,
+   "seed": 42,
+   "n_train": 324,
+   "span_f1": 0.6536,
+   "pair_f1_gold": 0.9427,
+   "triplet_f1": 0.5047,
+   "nguong": 0.2,
+   "giay": 3
+  },
+  {
+   "ti_le": 0.25,
+   "seed": 1,
+   "n_train": 324,
+   "span_f1": 0.6633,
+   "pair_f1_gold": 0.9442,
+   "triplet_f1": 0.5087,
+   "nguong": 0.45,
+   "giay": 3
+  },
+  {
+   "ti_le": 0.25,
+   "seed": 2,
+   "n_train": 324,
+   "span_f1": 0.6559,
+   "pair_f1_gold": 0.9448,
+   "triplet_f1": 0.5041,
+   "nguong": 0.25,
+   "giay": 3
+  },
+  {
+   "ti_le": 0.5,
+   "seed": 42,
+   "n_train": 649,
+   "span_f1": 0.6811,
+   "pair_f1_gold": 0.9417,
+   "triplet_f1": 0.5333,
+   "nguong": 0.25,
+   "giay": 4
+  },
+  {
+   "ti_le": 0.5,
+   "seed": 1,
+   "n_train": 649,
+   "span_f1": 0.6906,
+   "pair_f1_gold": 0.9418,
+   "triplet_f1": 0.5411,
+   "nguong": 0.25,
+   "giay": 8
+  },
+  {
+   "ti_le": 0.5,
+   "seed": 2,
+   "n_train": 649,
+   "span_f1": 0.6826,
+   "pair_f1_gold": 0.9423,
+   "triplet_f1": 0.5374,
+   "nguong": 0.25,
+   "giay": 5
+  },
+  {
+   "ti_le": 0.75,
+   "seed": 42,
+   "n_train": 974,
+   "span_f1": 0.6957,
+   "pair_f1_gold": 0.9434,
+   "triplet_f1": 0.558,
+   "nguong": 0.3,
+   "giay": 10
+  },
+  {
+   "ti_le": 0.75,
+   "seed": 1,
+   "n_train": 974,
+   "span_f1": 0.6962,
+   "pair_f1_gold": 0.9439,
+   "triplet_f1": 0.561,
+   "nguong": 0.25,
+   "giay": 10
+  },
+  {
+   "ti_le": 0.75,
+   "seed": 2,
+   "n_train": 974,
+   "span_f1": 0.6939,
+   "pair_f1_gold": 0.9419,
+   "triplet_f1": 0.5464,
+   "nguong": 0.2,
+   "giay": 9
+  },
+  {
+   "ti_le": 1.0,
+   "seed": 42,
+   "n_train": 1298,
+   "span_f1": 0.7035,
+   "pair_f1_gold": 0.9489,
+   "triplet_f1": 0.5731,
+   "nguong": 0.25,
+   "giay": 11
+  }
+ ],
+ "chi_nguoi_gan": {
+  "n_train": 598,
+  "span_f1": 0.6983,
+  "pair_f1_gold": 0.9435,
+  "triplet_f1": 0.5465,
+  "nguong": 0.35,
+  "giay": 5
+ }
+}
