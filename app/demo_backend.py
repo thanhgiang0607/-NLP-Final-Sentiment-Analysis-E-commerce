@@ -172,6 +172,33 @@ def extract(text: str) -> tuple[list[Span], list[Triplet]]:
         triplets.append(Triplet(best[0], sp))
     return char_spans, triplets
 
+# ---------------------------------------------------------------------------
+# 1b. Bộ trích xuất THẬT: CRF + LR qua src/models/predict.py
+# ---------------------------------------------------------------------------
+
+_PIPE = None
+
+
+def _pipeline():
+    global _PIPE
+    if _PIPE is None:  # chỉ nạp mô hình 1 lần
+        from src.models.predict import Pipeline
+        _PIPE = Pipeline(tagger="crf", pairer="lr")
+    return _PIPE
+
+
+def _to_span(d: dict) -> Span:
+    kind = "ASP" if d["label"] == "ASPECT" else "OP"
+    pol = "" if kind == "ASP" else d["label"].replace("OP_", "")  # OP_POS -> POS
+    return Span(d["start"], d["end"], kind, pol, d["text"])
+
+
+def extract_model(text: str) -> tuple[list[Span], list[Triplet]]:
+    out = _pipeline().predict(text)
+    spans = [_to_span(s) for s in out["spans"]]
+    triplets = [Triplet(_to_span(t["aspect"]) if t["aspect"] else None, _to_span(t["opinion"]))
+                for t in out["triplets"]]
+    return spans, triplets
 
 # ---------------------------------------------------------------------------
 # 2. Gom khía cạnh thành chủ đề (TẠM: bảng tay; sau thay bằng phân cụm §7.5)
@@ -190,12 +217,15 @@ TOPICS = {
 }
 ASPECT_TOPIC = {w.replace("_", " "): t for t, ws in TOPICS.items() for w in ws.split()}
 
+_TM = None
+
 
 def topic_of(aspect: Span | None) -> str:
-    if aspect is None:
-        return "Nhận xét chung"
-    return ASPECT_TOPIC.get(aspect.text.lower(), "Khác")
-
+    global _TM
+    if _TM is None:  # nạp bảng chủ đề 1 lần
+        from src.clustering.aspect_clustering import TopicMap
+        _TM = TopicMap.load()
+    return _TM.topic(aspect.text if aspect else None)
 
 def summarize(all_triplets: list[Triplet]) -> list[dict]:
     """Mỗi chủ đề: số khen / chê / trung lập và vài cụm ý kiến tiêu biểu."""
