@@ -8,93 +8,93 @@
  "n_val": 396,
  "best_val": {
   "overall": {
-   "precision": 0.6352,
-   "recall": 0.6939,
-   "f1": 0.6632,
+   "precision": 0.721,
+   "recall": 0.7552,
+   "f1": 0.7377,
    "n_gold": 1957,
-   "n_pred": 2138
+   "n_pred": 2050
   },
   "by_type": {
    "ASPECT": {
-    "precision": 0.6426,
-    "recall": 0.6834,
-    "f1": 0.6624,
+    "precision": 0.7446,
+    "recall": 0.7338,
+    "f1": 0.7392,
     "n_gold": 755,
-    "n_pred": 803
+    "n_pred": 744
    },
    "OP_POS": {
-    "precision": 0.7228,
-    "recall": 0.7861,
-    "f1": 0.7531,
+    "precision": 0.7692,
+    "recall": 0.8274,
+    "f1": 0.7973,
     "n_gold": 846,
-    "n_pred": 920
+    "n_pred": 910
    },
    "OP_NEU": {
-    "precision": 0.4,
-    "recall": 0.4286,
-    "f1": 0.4138,
+    "precision": 0.6923,
+    "recall": 0.6429,
+    "f1": 0.6667,
     "n_gold": 14,
-    "n_pred": 15
+    "n_pred": 13
    },
    "OP_NEG": {
-    "precision": 0.4275,
-    "recall": 0.5,
-    "f1": 0.4609,
+    "precision": 0.5614,
+    "recall": 0.6287,
+    "f1": 0.5931,
     "n_gold": 342,
-    "n_pred": 400
+    "n_pred": 383
    }
   }
  },
  "history": [
   {
    "epoch": 1,
-   "loss": 1.3328,
-   "val_span_f1": 0.4533
+   "loss": 1.2742,
+   "val_span_f1": 0.6494
   },
   {
    "epoch": 2,
-   "loss": 0.7028,
-   "val_span_f1": 0.5906
+   "loss": 0.4334,
+   "val_span_f1": 0.7137
   },
   {
    "epoch": 3,
-   "loss": 0.4773,
-   "val_span_f1": 0.6407
+   "loss": 0.2424,
+   "val_span_f1": 0.7243
   },
   {
    "epoch": 4,
-   "loss": 0.3442,
-   "val_span_f1": 0.6626
+   "loss": 0.1321,
+   "val_span_f1": 0.7223
   },
   {
    "epoch": 5,
-   "loss": 0.244,
-   "val_span_f1": 0.6541
+   "loss": 0.0748,
+   "val_span_f1": 0.7222
   },
   {
    "epoch": 6,
-   "loss": 0.1759,
-   "val_span_f1": 0.648
+   "loss": 0.0424,
+   "val_span_f1": 0.7312
   },
   {
    "epoch": 7,
-   "loss": 0.1263,
-   "val_span_f1": 0.6517
+   "loss": 0.026,
+   "val_span_f1": 0.7377
   },
   {
    "epoch": 8,
-   "loss": 0.0968,
-   "val_span_f1": 0.6594
+   "loss": 0.0153,
+   "val_span_f1": 0.7322
   },
   {
    "epoch": 9,
-   "loss": 0.0778,
-   "val_span_f1": 0.6618
+   "loss": 0.0116,
+   "val_span_f1": 0.7368
   },
   {
    "epoch": 10,
-   "loss": 0.0657,
-   "val_span_f1": 0.6632
+   "loss": 0.0084,
+   "val_span_f1": 0.7374
   }
  ]
 }

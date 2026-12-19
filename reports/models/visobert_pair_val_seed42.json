@@ -4,37 +4,37 @@
  "seed": 42,
  "lr": 2e-05,
  "epochs": 5,
- "threshold": 0.25,
+ "threshold": 0.5,
  "pair_gold_spans": {
-  "p": 0.9644,
-  "r": 0.9471,
-  "f1": 0.9557
+  "p": 0.958,
+  "r": 0.9516,
+  "f1": 0.9548
  },
  "history": [
   {
    "epoch": 1,
-   "loss": 0.4877,
-   "val_pair_f1_gold": 0.8915
+   "loss": 0.5337,
+   "val_pair_f1_gold": 0.9225
   },
   {
    "epoch": 2,
-   "loss": 0.2199,
-   "val_pair_f1_gold": 0.9282
+   "loss": 0.1933,
+   "val_pair_f1_gold": 0.9372
   },
   {
    "epoch": 3,
-   "loss": 0.1407,
-   "val_pair_f1_gold": 0.9425
+   "loss": 0.12,
+   "val_pair_f1_gold": 0.9448
   },
   {
    "epoch": 4,
-   "loss": 0.0915,
-   "val_pair_f1_gold": 0.953
+   "loss": 0.067,
+   "val_pair_f1_gold": 0.9548
   },
   {
    "epoch": 5,
-   "loss": 0.0549,
-   "val_pair_f1_gold": 0.9488
+   "loss": 0.0376,
+   "val_pair_f1_gold": 0.9546
   }
  ]
 }
