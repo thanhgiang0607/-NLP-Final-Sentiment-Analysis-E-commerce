@@ -13,7 +13,7 @@ Dùng trong code (cho pipeline, active learning):
     tok, model, device = load_tagger("models/visobert_tagger")
     spans = predict_spans(["Áo mặc mát, giao hàng nhanh"], tok, model, device)[0]   # list[Span]
 
-Kết quả: models/visobert_tagger/ (trọng số tốt nhất theo Span F1 trên val) và reports/visobert_tagger_val.json.
+Kết quả: models/visobert_tagger/ (trọng số tốt nhất theo Span F1 trên val) và reports/models/visobert_tagger_val.json.
 Chỉ chấm bước tìm cụm (Span F1: đúng vị trí + đúng loại). Bộ ba (nối cặp) chấm ở bước 2.
 Cần: torch, transformers (Kaggle / Colab đã có sẵn; train ~10 phút GPU).
 """
@@ -37,7 +37,7 @@ from src.preprocessing.tokenizer import (
 MODEL_NAME = "uitnlp/visobert"
 DATA = ROOT / "data" / "labeled"
 OUT_MODEL = ROOT / "models" / "visobert_tagger"
-OUT_REPORT = ROOT / "reports" / "visobert_tagger_val.json"
+OUT_REPORT = ROOT / "reports" / "models" / "visobert_tagger_val.json"
 TYPES = ["ASPECT", "OP_POS", "OP_NEU", "OP_NEG"]
 
 
