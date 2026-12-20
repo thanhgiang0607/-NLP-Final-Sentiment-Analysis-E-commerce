@@ -1,4 +1,4 @@
-"""Web app demo: trích xuất ý kiến từ review Tiki (giao diện phong cách Tiki).
+"""Web app demo: trích xuất ý kiến từ review Tiki.
 
 Chạy (từ thư mục gốc dự án):
     streamlit run app/streamlit_app.py
@@ -11,8 +11,8 @@ Các trang (đổi bằng tham số trên URL, giống một trang web thật):
     /?page=comment                  thử một bình luận
     /?page=csv                      phân tích file CSV
 
-Hiện dùng bộ trích xuất TẠM trong app/demo_backend.py (từ điển + luật).
-Khi có mô hình thật: sửa hàm `run_model` bên dưới để gọi src/models/predict.py.
+Mô hình chạy qua src/models/predict.py (Pipeline), chọn ở ô "Mô hình" trong thanh bên:
+CRF + LR (mặc định), BiLSTM-CRF + LR, ViSoBERT + ViSoBERT.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from demo_backend import (  # noqa: E402
-    Span, Triplet, extract, fetch_listing, fetch_product, local_products, parse_link, summarize, topic_of,
+    Span, Triplet, explain_text_cached, extract, extract_model, fetch_listing, fetch_product, local_products, parse_link, summarize, topic_of,
 )
 from src.crawler.tiki_crawler import CATEGORIES  # noqa: E402
 
@@ -37,13 +37,13 @@ st.set_page_config(page_title="Review Insight", page_icon="🛒", layout="wide",
                    initial_sidebar_state="collapsed")
 
 POL_VI = {"POS": "Khen", "NEU": "Trung lập", "NEG": "Chê"}
-MODELS = {
-    "Luật + từ điển (demo)": True,
-    "CRF + Linear SVM": False,
-    "BiLSTM-CRF": False,
-    "ViSoBERT": False,
+
+MODELS = {  # tên hiển thị -> (bộ tìm cụm, bộ nối)
+    "CRF + LR": ("crf", "lr"),
+    "BiLSTM-CRF + LR": ("bilstm", "lr"),
+    "ViSoBERT + ViSoBERT": ("visobert", "visobert"),
 }
-TIKI_LOGO = "https://salt.tikicdn.com/ts/upload/0e/07/78/ee828743c9afa9792cf20d75995e134e.png"
+
 CAT_ICONS = {
     "phone": "📱", "laptop": "💻", "beauty": "💄", "home": "🏠", "appliance": "🍳",
     "fashion_women": "👗", "fashion_men": "👔", "books": "📚", "grocery": "🛒",
@@ -53,14 +53,14 @@ CAT_ICONS = {
 }
 
 # ---------------------------------------------------------------------------
-# CSS: màu và khối theo phong cách Tiki
+# CSS: màu và khối của giao diện
 # ---------------------------------------------------------------------------
 
 st.markdown(
     """
 <style>
 :root{
-  --blue:#1A94FF; --blue-dark:#0B74E5; --blue-soft:#E6F2FF;
+  --blue:#4F46E5; --blue-dark:#3730A3; --blue-soft:#EEF2FF;
   --bg:#F5F5FA; --card:#FFFFFF; --text:#27272A; --muted:#808089; --line:#EBEBF0;
   --red:#FF424E; --red-soft:#FFEEEF; --green:#00AB56; --green-soft:#E5F8EE;
   --yellow:#F5A623; --yellow-soft:#FFF6DC; --star:#FFC400;
@@ -82,9 +82,6 @@ a, a:hover{text-decoration:none !important;}
 .brand small{font-size:11px; font-weight:700; color:var(--blue-dark); margin-top:3px;}
 .cobrand{display:flex; align-items:center; gap:12px;}
 .cobrand .x{color:#C4C4CF; font-size:20px; font-weight:300;}
-.tikilogo{display:flex; flex-direction:column; align-items:center; line-height:1;}
-.tikilogo img{height:34px; width:auto; display:block;}
-.tikilogo small{font-size:10px; color:var(--muted); margin-top:3px;}
 .viewtiki{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--blue); color:var(--blue) !important;
   border-radius:6px; padding:5px 10px; font-size:13px; margin-top:12px;}
 .viewtiki img{height:16px;}
@@ -120,7 +117,7 @@ a, a:hover{text-decoration:none !important;}
 .b1 h2, .b1 p{max-width:62%;}
 .banner p{margin:0 0 12px; opacity:.92; font-size:14px;}
 .banner .cta{display:inline-block; background:#fff; color:var(--blue-dark) !important; border-radius:6px; padding:7px 14px; font-weight:600; font-size:14px;}
-.b1{background:linear-gradient(120deg,#0B74E5 0%,#1A94FF 55%,#5CB4FF 100%);}
+.b1{background:linear-gradient(120deg,#3730A3 0%,#4F46E5 55%,#818CF8 100%);}
 .b2{background:linear-gradient(140deg,#FF6A3D 0%,#FF424E 100%);}
 .banner .deco{position:absolute; right:18px; bottom:14px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;}
 .banner .deco span{background:rgba(255,255,255,.95); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:600;}
@@ -216,9 +213,6 @@ def topbar() -> None:
 <div class="topbar">
   <div class="toprow">
     <div class="cobrand">
-      <a class="tikilogo" href="https://tiki.vn" target="_blank" title="Nguồn dữ liệu: Tiki">
-        <img src="{TIKI_LOGO}" alt="Tiki"><small>nguồn dữ liệu</small></a>
-      <span class="x">×</span>
       <a class="brand" target="_self" href="?"><b>Review Insight</b><small>Khen gì · Chê gì</small></a>
     </div>
     <form class="search" method="get" action="" target="_self">
@@ -237,7 +231,7 @@ def topbar() -> None:
 def footer() -> None:
     st.markdown(
         f'<div class="footer">Review Insight · Đồ án NLP: Trích xuất ý kiến (Aspect Sentiment Triplet Extraction) '
-        f'từ đánh giá sản phẩm.<br>Dữ liệu lấy từ <img src="{TIKI_LOGO}" alt="Tiki"> qua API công khai, chỉ dùng cho mục đích học tập. '
+        f'từ đánh giá sản phẩm.<br>Dữ liệu thu thập từ Tiki qua API công khai, chỉ dùng cho mục đích học tập. '
         'Không lưu thông tin người mua.</div>',
         unsafe_allow_html=True,
     )
@@ -249,8 +243,9 @@ def footer() -> None:
 
 
 def run_model(text: str) -> tuple[list[Span], list[Triplet]]:
-    # TODO (D): khi có mô hình, gọi src/models/predict.py theo st.session_state["model"]
-    return extract(text)
+    tagger, pairer = MODELS[st.session_state.get("model") or next(iter(MODELS))]
+    with st.spinner("Đang phân tích…"):
+        return extract_model(text, tagger, pairer)
 
 
 def stars_html(value: float | None, size: int = 14) -> str:
@@ -299,20 +294,29 @@ def triplet_table(triplets: list[Triplet]) -> pd.DataFrame:
     )
 
 
+@st.cache_data(show_spinner=False)
+def explain_cached(text: str, tagger: str, pairer: str) -> list[dict]:
+    return explain_text_cached(text, tagger, pairer)
+
+
 def explain(text: str, triplets: list[Triplet]) -> None:
-    st.caption("Giải thích của bộ luật demo. Khi có mô hình thật, phần này sẽ là LIME/SHAP (§8.2).")
-    for t in triplets:
-        lines = [f"- **{t.opinion.text}** là ý kiến *{POL_VI[t.polarity].lower()}* (có trong từ điển"]
-        if any(w in t.opinion.text.lower().split() for w in ("không", "ko", "chẳng", "chả", "chưa")):
-            lines[0] += ", có từ phủ định nên **đảo cảm xúc**"
-        lines[0] += ")"
-        if t.aspect:
-            gap = len(text[t.aspect.end:t.opinion.start].split()) if t.aspect.end <= t.opinion.start \
-                else len(text[t.opinion.end:t.aspect.start].split())
-            lines.append(f"  nối với **{t.aspect.text}**: khía cạnh gần nhất cùng mệnh đề (cách {gap} từ)")
-        else:
-            lines.append("  không có khía cạnh trong cùng mệnh đề → **khía cạnh ẩn** (∅)")
-        st.markdown("\n".join(lines))
+    tagger, pairer = MODELS[st.session_state.get("model") or next(iter(MODELS))]
+    with st.spinner("Đang giải thích…"):
+        res = explain_cached(text, tagger, pairer)
+    if pairer == "visobert":
+        st.caption("Giải thích bằng LIME: bỏ ngẫu nhiên từng từ trong câu rồi xem xác suất nối thay đổi ra sao. "
+                   "Số dương đẩy về 'nối khía cạnh với ý kiến', số âm đẩy ngược lại.")
+    else:
+        st.caption("Giải thích bằng SHAP trên bộ nối Logistic Regression: số dương đẩy về 'nối khía cạnh với ý kiến', "
+                   "số âm đẩy ngược lại.")
+    for e in res:
+        asp, op, pol = e["triplet"]
+        if "giai_thich" in e:
+            st.markdown(f"- **{op}** ({POL_VI[pol].lower()}): khía cạnh ẩn (∅), không có khía cạnh nào để nối")
+            continue
+        st.markdown(f"- **{asp} → {op}** ({POL_VI[pol].lower()}), xác suất nối {e['p_noi']:.2f}")
+        cot = "Từ" if e["phuong_phap"] == "lime" else "Đặc trưng"
+        st.dataframe(pd.DataFrame(e["dong_gop"], columns=[cot, "Đóng góp"]), hide_index=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -338,8 +342,7 @@ def cached_local() -> dict:
 with st.sidebar:
     st.markdown("### ⚙️ Cài đặt")
     model = st.selectbox("Mô hình", list(MODELS), key="model")
-    if not MODELS[model]:
-        st.warning("Mô hình này chưa huấn luyện xong, tạm dùng bộ luật demo.")
+
     n_reviews = st.slider("Số review lấy về", 20, 200, 60, step=20)
     st.markdown("### Chú thích màu")
     st.markdown(LEGEND, unsafe_allow_html=True)
@@ -477,7 +480,7 @@ def product_page() -> None:
     <div class="muted">{p.get("rating_average") or "–"} {stars_html(p.get("rating_average"))}
       &nbsp;({p.get("review_count") or 0} đánh giá){sold}</div>
     <div class="price">{money(p.get("price"))}{old}</div>
-    <a class="viewtiki" target="_blank" href="https://tiki.vn/p{p["id"]}.html">Xem sản phẩm trên <img src="{TIKI_LOGO}" alt="Tiki"></a>
+    <a class="viewtiki" target="_blank" href="https://tiki.vn/p{p["id"]}.html">Xem sản phẩm trên Tiki</a>
     <div class="muted" style="margin-top:10px">Đã phân tích <b>{len(reviews)}</b> review có nội dung ·
       tìm được <b>{len(all_trip)}</b> bộ ba ý kiến · mô hình: <b>{html.escape(st.session_state["model"])}</b></div>
   </div>
@@ -593,7 +596,7 @@ def comment_page() -> None:
         )
         if trips:
             st.dataframe(triplet_table(trips), hide_index=True, width="stretch")
-            with st.expander("🔍 Vì sao mô hình rút ra như vậy?"):
+            if st.toggle("🔍 Vì sao mô hình rút ra như vậy?"):
                 explain(text, trips)
 
 

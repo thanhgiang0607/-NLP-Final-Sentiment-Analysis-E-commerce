@@ -172,6 +172,46 @@ def extract(text: str) -> tuple[list[Span], list[Triplet]]:
         triplets.append(Triplet(best[0], sp))
     return char_spans, triplets
 
+# ---------------------------------------------------------------------------
+# 1b. Bộ trích xuất THẬT: CRF + LR qua src/models/predict.py
+# ---------------------------------------------------------------------------
+
+_PIPES: dict = {}  # (tagger, pairer) -> Pipeline; mỗi tổ hợp chỉ nạp 1 lần
+
+
+def get_pipeline(tagger: str = "crf", pairer: str = "lr"):
+    key = (tagger, pairer)
+    if key not in _PIPES:
+        from src.models.predict import Pipeline
+        _PIPES[key] = Pipeline(tagger=tagger, pairer=pairer)
+    return _PIPES[key]
+
+
+def _to_span(d: dict) -> Span:
+    kind = "ASP" if d["label"] == "ASPECT" else "OP"
+    pol = "" if kind == "ASP" else d["label"].replace("OP_", "")  # OP_POS -> POS
+    return Span(d["start"], d["end"], kind, pol, d["text"])
+
+
+def extract_model(text: str, tagger: str = "crf", pairer: str = "lr") -> tuple[list[Span], list[Triplet]]:
+    out = get_pipeline(tagger, pairer).predict(text)
+    spans = [_to_span(s) for s in out["spans"]]
+    triplets = [Triplet(_to_span(t["aspect"]) if t["aspect"] else None, _to_span(t["opinion"]))
+                for t in out["triplets"]]
+    return spans, triplets
+
+
+def explain_text_cached(text: str, tagger: str = "crf", pairer: str = "lr") -> list[dict]:
+    """Gọi explain_text nhưng dùng lại Pipeline đã nạp (explain_text tự tạo Pipeline mới mỗi lần gọi)."""
+    import src.models.predict as predict
+    from src.explain.lime_shap import explain_text
+    pipe = get_pipeline(tagger, pairer)  # nạp trước nếu chưa có
+    real = predict.Pipeline
+    predict.Pipeline = lambda *args, **kwargs: pipe  # explain_text sẽ nhận đúng Pipeline này
+    try:
+        return explain_text(text, tagger, pairer)
+    finally:
+        predict.Pipeline = real
 
 # ---------------------------------------------------------------------------
 # 2. Gom khía cạnh thành chủ đề (TẠM: bảng tay; sau thay bằng phân cụm §7.5)
@@ -190,12 +230,15 @@ TOPICS = {
 }
 ASPECT_TOPIC = {w.replace("_", " "): t for t, ws in TOPICS.items() for w in ws.split()}
 
+_TM = None
+
 
 def topic_of(aspect: Span | None) -> str:
-    if aspect is None:
-        return "Nhận xét chung"
-    return ASPECT_TOPIC.get(aspect.text.lower(), "Khác")
-
+    global _TM
+    if _TM is None:  # nạp bảng chủ đề 1 lần
+        from src.clustering.aspect_clustering import TopicMap
+        _TM = TopicMap.load()
+    return _TM.topic(aspect.text if aspect else None)
 
 def summarize(all_triplets: list[Triplet]) -> list[dict]:
     """Mỗi chủ đề: số khen / chê / trung lập và vài cụm ý kiến tiêu biểu."""
