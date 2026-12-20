@@ -11,8 +11,8 @@ Các trang (đổi bằng tham số trên URL, giống một trang web thật):
     /?page=comment                  thử một bình luận
     /?page=csv                      phân tích file CSV
 
-Hiện dùng bộ trích xuất TẠM trong app/demo_backend.py (từ điển + luật).
-Khi có mô hình thật: sửa hàm `run_model` bên dưới để gọi src/models/predict.py.
+Mô hình chạy qua src/models/predict.py (Pipeline), chọn ở ô "Mô hình" trong thanh bên:
+CRF + LR (mặc định), BiLSTM-CRF + LR, ViSoBERT + ViSoBERT.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from demo_backend import (  # noqa: E402
-    Span, Triplet, extract, extract_model, fetch_listing, fetch_product, local_products, parse_link, summarize, topic_of,
+    Span, Triplet, explain_text_cached, extract, extract_model, fetch_listing, fetch_product, local_products, parse_link, summarize, topic_of,
 )
 from src.crawler.tiki_crawler import CATEGORIES  # noqa: E402
 
@@ -37,12 +37,13 @@ st.set_page_config(page_title="Review Insight", page_icon="🛒", layout="wide",
                    initial_sidebar_state="collapsed")
 
 POL_VI = {"POS": "Khen", "NEU": "Trung lập", "NEG": "Chê"}
-MODELS = {
-    "CRF + Logistic Regression": True,
-    "BiLSTM-CRF": False,
-    "ViSoBERT": False,
+
+MODELS = {  # tên hiển thị -> (bộ tìm cụm, bộ nối)
+    "CRF + LR": ("crf", "lr"),
+    "BiLSTM-CRF + LR": ("bilstm", "lr"),
+    "ViSoBERT + ViSoBERT": ("visobert", "visobert"),
 }
-TIKI_LOGO = "https://salt.tikicdn.com/ts/upload/0e/07/78/ee828743c9afa9792cf20d75995e134e.png"
+
 CAT_ICONS = {
     "phone": "📱", "laptop": "💻", "beauty": "💄", "home": "🏠", "appliance": "🍳",
     "fashion_women": "👗", "fashion_men": "👔", "books": "📚", "grocery": "🛒",
@@ -81,9 +82,6 @@ a, a:hover{text-decoration:none !important;}
 .brand small{font-size:11px; font-weight:700; color:var(--blue-dark); margin-top:3px;}
 .cobrand{display:flex; align-items:center; gap:12px;}
 .cobrand .x{color:#C4C4CF; font-size:20px; font-weight:300;}
-.tikilogo{display:flex; flex-direction:column; align-items:center; line-height:1;}
-.tikilogo img{height:34px; width:auto; display:block;}
-.tikilogo small{font-size:10px; color:var(--muted); margin-top:3px;}
 .viewtiki{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--blue); color:var(--blue) !important;
   border-radius:6px; padding:5px 10px; font-size:13px; margin-top:12px;}
 .viewtiki img{height:16px;}
@@ -119,7 +117,7 @@ a, a:hover{text-decoration:none !important;}
 .b1 h2, .b1 p{max-width:62%;}
 .banner p{margin:0 0 12px; opacity:.92; font-size:14px;}
 .banner .cta{display:inline-block; background:#fff; color:var(--blue-dark) !important; border-radius:6px; padding:7px 14px; font-weight:600; font-size:14px;}
-.b1{background:linear-gradient(120deg,#0B74E5 0%,#1A94FF 55%,#5CB4FF 100%);}
+.b1{background:linear-gradient(120deg,#3730A3 0%,#4F46E5 55%,#818CF8 100%);}
 .b2{background:linear-gradient(140deg,#FF6A3D 0%,#FF424E 100%);}
 .banner .deco{position:absolute; right:18px; bottom:14px; display:flex; flex-direction:column; gap:6px; align-items:flex-end;}
 .banner .deco span{background:rgba(255,255,255,.95); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:600;}
@@ -245,7 +243,9 @@ def footer() -> None:
 
 
 def run_model(text: str) -> tuple[list[Span], list[Triplet]]:
-    return extract_model(text)
+    tagger, pairer = MODELS[st.session_state.get("model") or next(iter(MODELS))]
+    with st.spinner("Đang phân tích…"):
+        return extract_model(text, tagger, pairer)
 
 
 def stars_html(value: float | None, size: int = 14) -> str:
@@ -294,16 +294,29 @@ def triplet_table(triplets: list[Triplet]) -> pd.DataFrame:
     )
 
 
+@st.cache_data(show_spinner=False)
+def explain_cached(text: str, tagger: str, pairer: str) -> list[dict]:
+    return explain_text_cached(text, tagger, pairer)
+
+
 def explain(text: str, triplets: list[Triplet]) -> None:
-    from src.explain.lime_shap import explain_text
-    st.caption("Giải thích bằng SHAP trên bộ nối Logistic Regression: số dương đẩy về 'nối khía cạnh với ý kiến', số âm đẩy ngược lại.")
-    for e in explain_text(text):
+    tagger, pairer = MODELS[st.session_state.get("model") or next(iter(MODELS))]
+    with st.spinner("Đang giải thích…"):
+        res = explain_cached(text, tagger, pairer)
+    if pairer == "visobert":
+        st.caption("Giải thích bằng LIME: bỏ ngẫu nhiên từng từ trong câu rồi xem xác suất nối thay đổi ra sao. "
+                   "Số dương đẩy về 'nối khía cạnh với ý kiến', số âm đẩy ngược lại.")
+    else:
+        st.caption("Giải thích bằng SHAP trên bộ nối Logistic Regression: số dương đẩy về 'nối khía cạnh với ý kiến', "
+                   "số âm đẩy ngược lại.")
+    for e in res:
         asp, op, pol = e["triplet"]
         if "giai_thich" in e:
             st.markdown(f"- **{op}** ({POL_VI[pol].lower()}): khía cạnh ẩn (∅), không có khía cạnh nào để nối")
             continue
         st.markdown(f"- **{asp} → {op}** ({POL_VI[pol].lower()}), xác suất nối {e['p_noi']:.2f}")
-        st.dataframe(pd.DataFrame(e["dong_gop"], columns=["Đặc trưng", "Đóng góp"]), hide_index=True)
+        cot = "Từ" if e["phuong_phap"] == "lime" else "Đặc trưng"
+        st.dataframe(pd.DataFrame(e["dong_gop"], columns=[cot, "Đóng góp"]), hide_index=True)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -329,8 +342,7 @@ def cached_local() -> dict:
 with st.sidebar:
     st.markdown("### ⚙️ Cài đặt")
     model = st.selectbox("Mô hình", list(MODELS), key="model")
-    if not MODELS[model]:
-        st.warning("Mô hình này chưa huấn luyện xong, tạm dùng bộ luật demo.")
+
     n_reviews = st.slider("Số review lấy về", 20, 200, 60, step=20)
     st.markdown("### Chú thích màu")
     st.markdown(LEGEND, unsafe_allow_html=True)
@@ -584,7 +596,7 @@ def comment_page() -> None:
         )
         if trips:
             st.dataframe(triplet_table(trips), hide_index=True, width="stretch")
-            with st.expander("🔍 Vì sao mô hình rút ra như vậy?"):
+            if st.toggle("🔍 Vì sao mô hình rút ra như vậy?"):
                 explain(text, trips)
 
 
