@@ -32,6 +32,7 @@ from demo_backend import (  # noqa: E402
     Span, Triplet, explain_text_cached, extract, extract_model, fetch_listing, fetch_product, local_products, parse_link, summarize, topic_of,
 )
 from src.crawler.tiki_crawler import CATEGORIES  # noqa: E402
+from src.preprocessing.cleaner import clean_text  # noqa: E402  (ẩn tên, số điện thoại, email trong review)
 
 st.set_page_config(page_title="Review Insight", page_icon="🛒", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -248,6 +249,14 @@ def run_model(text: str) -> tuple[list[Span], list[Triplet]]:
         return extract_model(text, tagger, pairer)
 
 
+@st.cache_data(show_spinner=False, max_entries=20)
+def analyse_reviews(contents: tuple[str, ...], model: str) -> list[tuple[list[Span], list[Triplet]]]:
+    """Phân tích cả danh sách review một lần cho mỗi (bộ review, mô hình); các lần chạy lại
+    của Streamlit (đổi bộ lọc, bấm nút...) dùng lại kết quả thay vì chạy mô hình lại từ đầu."""
+    tagger, pairer = MODELS[model]
+    return [extract_model(c, tagger, pairer) for c in contents]
+
+
 def stars_html(value: float | None, size: int = 14) -> str:
     v = round(value or 0)
     return (f'<span class="stars" style="font-size:{size}px">' + "★" * v
@@ -460,10 +469,16 @@ def product_page() -> None:
         st.info("Không tìm thấy sản phẩm. Quay lại trang chủ hoặc dán link Tiki vào ô tìm kiếm.")
         return
 
-    p, reviews = data["product"], data["reviews"]
+    p = data["product"]
+    # Review lấy trực tiếp từ Tiki (hoặc data/raw khi mất mạng) chưa được làm sạch: ẩn tên người, số điện thoại,
+    # email bằng <NAME>, <PHONE>, <EMAIL> trước khi hiển thị và trước khi đưa vào mô hình (giống dữ liệu đã train).
+    reviews = [{**r, "content": c} for r in data["reviews"] if (c := clean_text(r.get("content") or ""))]
     st.markdown(f'<div class="crumb"><a target="_self" href="?">Trang chủ</a> › {html.escape(p["name"])}</div>',
                 unsafe_allow_html=True)
-    analysed = [(r, *run_model(r["content"])) for r in reviews]
+    model = st.session_state.get("model") or next(iter(MODELS))
+    with st.spinner("Đang phân tích review…"):
+        results = analyse_reviews(tuple(r["content"] for r in reviews), model)
+    analysed = [(r, *res) for r, res in zip(reviews, results)]
     all_trip = [t for _, _, ts in analysed for t in ts]
 
     img = (f'<img src="{html.escape(p["image"])}" style="width:100%;border-radius:8px">'
